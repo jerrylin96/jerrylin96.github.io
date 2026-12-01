@@ -1,0 +1,227 @@
+---
+title: "Agentic Investing Experiment"
+description: "Custom screened 274-stock U.S. large-cap equity basket, initial target weights, and exclusion methodology."
+permalink: /agentic-investing-experiment/
+redirect_from:
+  - /basket/
+---
+{%- assign basket = site.data.basket.basket -%}
+{%- assign screening = site.data.basket.screening -%}
+{%- assign benchmarks = site.data.basket.benchmarks -%}
+{%- assign constituents = basket.constituents -%}
+{%- assign sectors = constituents | map: "sector" | uniq | sort -%}
+
+<div
+  data-basket-root="true"
+  data-basket-id="{{ basket.basket_id | escape }}"
+  data-snapshot-url="{{ '/assets/data/basket/snapshot.json' | relative_url }}"
+>
+  <p>
+    A custom screened U.S. large-cap equity basket constructed from iShares Core S&amp;P 500 ETF (IVV)
+    common-stock weights after excluding fossil-fuel businesses and utilities, income-tax preparation
+    software, meat/dairy producers and restaurant chains, and internal-combustion vehicle and engine
+    manufacturers.
+  </p>
+
+  <div class="basket-meta" role="region" aria-label="Basket metadata">
+    <div>
+      <span class="basket-meta__label">Basket version</span>
+      <span class="basket-meta__value">{{ basket.basket_id }}</span>
+    </div>
+    <div>
+      <span class="basket-meta__label">Formation date</span>
+      <span class="basket-meta__value">{{ basket.formation_date }}</span>
+    </div>
+    <div>
+      <span class="basket-meta__label">IVV reference holdings</span>
+      <span class="basket-meta__value">{{ basket.reference_holdings_date }}</span>
+    </div>
+    <div>
+      <span class="basket-meta__label">Sampled constituents</span>
+      <span class="basket-meta__value">{{ basket.constituent_count }} stocks (100.000%)</span>
+    </div>
+  </div>
+
+  <p class="basket-status">
+    <strong>Weight semantics:</strong> Initial model target weights of the {{ basket.constituent_count }}-stock
+    sampled basket (distinct from the {{ screening.eligible_common_stock_lines }}-stock unrounded screened
+    reference). Under buy-and-hold, weights drift with prices after baseline inception; this table does not
+    display live personal brokerage balances or pre-formation backtested membership.
+  </p>
+
+  <section id="basket-performance" hidden aria-live="polite"></section>
+
+  <h2>Holdings ({{ basket.constituent_count }} constituents)</h2>
+
+  <div class="basket-controls">
+    <label class="visually-hidden" for="basket-search-input">Search holdings by symbol or company name</label>
+    <input
+      id="basket-search-input"
+      class="basket-input"
+      type="search"
+      placeholder="Search ticker or company (e.g. NVDA, Microsoft)…"
+      autocomplete="off"
+      data-basket-search="true"
+    >
+    <label class="visually-hidden" for="basket-sort-select">Sort holdings</label>
+    <select id="basket-sort-select" class="basket-select" data-basket-sort="true">
+      <option value="weight-desc">Weight: high to low</option>
+      <option value="weight-asc">Weight: low to high</option>
+      <option value="symbol-asc">Symbol: A to Z</option>
+      <option value="sector-asc">Sector: A to Z</option>
+    </select>
+  </div>
+
+  <div class="basket-sectors" role="group" aria-label="Filter by sector" data-basket-sectors="true">
+    <button type="button" class="basket-chip" data-sector-filter="All" aria-pressed="true">
+      All (100.000%)
+    </button>
+    {%- for sector in sectors -%}
+      {%- assign sector_items = constituents | where: "sector", sector -%}
+      {%- assign sector_units = 0 -%}
+      {%- for item in sector_items -%}
+        {%- assign sector_units = sector_units | plus: item.initial_weight_units -%}
+      {%- endfor -%}
+      {%- assign sec_whole = sector_units | divided_by: 1000 -%}
+      {%- assign sec_rem = sector_units | modulo: 1000 | prepend: "000" | slice: -3, 3 %}
+    <button type="button" class="basket-chip" data-sector-filter="{{ sector | escape }}" aria-pressed="false">
+      {{ sector | escape }} ({{ sec_whole }}.{{ sec_rem }}%)
+    </button>
+    {%- endfor %}
+  </div>
+
+  <p class="basket-status" aria-live="polite" data-basket-count="true">
+    Showing {{ basket.constituent_count }} of {{ basket.constituent_count }} constituents · 100.000% initial target weight
+  </p>
+
+  <div class="basket-table-wrap">
+    <table class="basket-table">
+      <thead>
+        <tr>
+          <th scope="col">Symbol</th>
+          <th scope="col">Company</th>
+          <th scope="col">Sector</th>
+          <th scope="col" class="basket-num">Initial target weight</th>
+        </tr>
+      </thead>
+      <tbody data-basket-tbody="true">
+        {%- for item in constituents -%}
+          {%- assign wt_whole = item.initial_weight_units | divided_by: 1000 -%}
+          {%- assign wt_rem = item.initial_weight_units | modulo: 1000 | prepend: "000" | slice: -3, 3 %}
+        <tr
+          data-symbol="{{ item.symbol | escape }}"
+          data-name="{{ item.name | escape }}"
+          data-sector="{{ item.sector | escape }}"
+          data-weight-units="{{ item.initial_weight_units }}"
+          data-rank="{{ forloop.index0 }}"
+        >
+          <td class="basket-ticker">{{ item.symbol | escape }}</td>
+          <td>{{ item.name | escape }}</td>
+          <td>{{ item.sector | escape }}</td>
+          <td class="basket-num">{{ wt_whole }}.{{ wt_rem }}%</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total ({{ basket.constituent_count }} constituents)</td>
+          <td class="basket-num">100.000%</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <h2>Screening Rules &amp; Exclusions</h2>
+
+  <p><strong>Requested exclusions:</strong></p>
+  <ul>
+    {%- for rule in screening.requested_exclusions %}
+    <li>{{ rule | escape }}</li>
+    {%- endfor %}
+  </ul>
+
+  <p>{{ screening.applied_interpretation | escape }}</p>
+  <p>{{ screening.construction_method | escape }}</p>
+
+  <ul>
+    <li>
+      <strong>Universe &amp; sampling coverage:</strong> {{ screening.selected_stock_lines }} selected stocks
+      out of {{ screening.eligible_common_stock_lines }} eligible common-stock lines, covering
+      {{ screening.eligible_reference_weight_covered_percent | round: 2 }}% of eligible reference weight
+      ({{ screening.active_share_vs_screened_reference_percent | round: 2 }}% active share vs. the
+      {{ screening.eligible_common_stock_lines }}-line screened reference).
+    </li>
+    <li>
+      <strong>Benchmark comparison definitions:</strong> Designed for same-currency (USD), common-baseline
+      comparison against the <strong>S&amp;P 500</strong> (or explicitly labeled
+      <em>{{ benchmarks.explicit_sp500_fallback.label | escape }}</em> when exact index licensing is unavailable),
+      <strong>SPYX</strong> (S&amp;P 500 Fossil Fuel Reserves Free ETF, whose reserves screen differs from this
+      broader utility/equipment/subsidiary screen), and <strong>VEGN</strong> (US Vegan Climate ETF, which tracks
+      the Beyond Investing US Vegan Climate Index rather than this custom rule set).
+    </li>
+    <li>
+      <strong>Non-operating lines in excluded list:</strong> The {{ screening.exclusions | size }} excluded IVV
+      holding lines below include an acquisition residual (<code>HOLX</code>) and an equity warrant
+      (<code>SKYD WS</code>), so {{ screening.exclusions | size }} reflects excluded IVV holding lines rather than
+      distinct operating companies.
+    </li>
+  </ul>
+
+  <details class="basket-details">
+    <summary>Excluded IVV holding lines ({{ screening.exclusions | size }})</summary>
+    <div class="basket-controls">
+      <label class="visually-hidden" for="exclusions-search-input">Filter excluded lines</label>
+      <input
+        id="exclusions-search-input"
+        class="basket-input"
+        type="search"
+        placeholder="Filter excluded symbol, company, or reason…"
+        autocomplete="off"
+        data-exclusions-search="true"
+      >
+    </div>
+    <p class="basket-status" aria-live="polite" data-exclusions-count="true">
+      Showing {{ screening.exclusions | size }} of {{ screening.exclusions | size }} excluded IVV holding lines
+    </p>
+    <div class="basket-table-wrap">
+      <table class="basket-table">
+        <thead>
+          <tr>
+            <th scope="col">Symbol</th>
+            <th scope="col">Name</th>
+            <th scope="col">Exclusion reason</th>
+          </tr>
+        </thead>
+        <tbody data-exclusions-tbody="true">
+          {%- for ex in screening.exclusions %}
+          <tr
+            data-excl-symbol="{{ ex.symbol | escape }}"
+            data-excl-name="{{ ex.name | escape }}"
+            data-excl-reason="{{ ex.reason | escape }}"
+          >
+            <td class="basket-ticker">{{ ex.symbol | escape }}</td>
+            <td>{{ ex.name | escape }}</td>
+            <td>{{ ex.reason | escape }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="basket-details">
+    <summary>Eligible small-weight stocks omitted in 274-stock sampling ({{ screening.eligible_but_omitted | size }})</summary>
+    <p class="basket-status">
+      Eligible under the custom screen (~3.67% combined reference weight across {{ screening.eligible_but_omitted | size }}
+      tail lines, each under 0.05% reference weight) but omitted by the minimum-allocation sampling optimization:
+    </p>
+    <ul class="basket-omitted-list">
+      {%- for om in screening.eligible_but_omitted %}
+      <li>{{ om.symbol | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </details>
+</div>
+
+<script defer src="{{ '/assets/js/basket-contract.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/basket-dashboard.js' | relative_url }}"></script>

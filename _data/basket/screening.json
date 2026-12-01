@@ -1,0 +1,1057 @@
+{
+  "schema_version": 1,
+  "basket_id": "screened-us-large-cap-2026-11-30-v1",
+  "requested_exclusions": [
+    "Oil, coal and gas companies",
+    "Tax preparation software companies",
+    "Meat and dairy companies",
+    "Manufacturers of internal-combustion-engine vehicles"
+  ],
+  "applied_interpretation": "Direct and owned-subsidiary fossil-fuel businesses (including utilities and selected dedicated equipment providers), income-tax preparation software, meat/fish/dairy manufacturing and meat-based pet food, meat/dairy restaurant chains, and combustion-powered cars/trucks/heavy equipment/trains/aircraft/ships and engine manufacturers. Other diversified retailers, industrial-gas companies, financial institutions, and general suppliers/users of these industries are retained. Company-profile screening is not a guarantee of zero indirect or undisclosed exposure.",
+  "construction_method": "Use iShares IVV common-stock holdings market values as an S&P 500 weight proxy. Remove excluded businesses and renormalize. Approximate the screened weight vector using initial allocations subject to either zero or at least $1 per stock; minimize squared weight deviations, round to cents by largest remainders. Exposure coverage and active share describe weights, not a tracking-error forecast.",
+  "eligible_common_stock_lines": 399,
+  "selected_stock_lines": 274,
+  "eligible_reference_weight_covered_percent": 96.33251782507725,
+  "active_share_vs_screened_reference_percent": 3.6674821749229856,
+  "exclusions": [
+    {
+      "symbol": "BRK.B",
+      "name": "BERKSHIRE HATHAWAY INC CLASS B",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "WMT",
+      "name": "WALMART",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "COST",
+      "name": "COSTCO WHOLESALE CORP",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "CVX",
+      "name": "CHEVRON",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "KO",
+      "name": "COCA-COLA",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "GE",
+      "name": "GE AEROSPACE",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "RTX",
+      "name": "RTX",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "CAT",
+      "name": "CATERPILLAR INC",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "MCD",
+      "name": "MCDONALDS CORP",
+      "reason": "Restaurant business centered on meat and/or dairy products"
+    },
+    {
+      "symbol": "PEP",
+      "name": "PEPSICO",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "GEV",
+      "name": "GE VERNOVA",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "ABT",
+      "name": "ABBOTT LABORATORIES",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "NEE",
+      "name": "NEXTERA ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "COP",
+      "name": "CONOCOPHILLIPS",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "DE",
+      "name": "DEERE",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "BA",
+      "name": "BOEING",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "SBUX",
+      "name": "STARBUCKS CORP",
+      "reason": "Restaurant business centered on meat and/or dairy products"
+    },
+    {
+      "symbol": "LMT",
+      "name": "LOCKHEED MARTIN",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "SO",
+      "name": "SOUTHERN",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "DUK",
+      "name": "DUKE ENERGY CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "MPC",
+      "name": "MARATHON PETROLEUM",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "PSX",
+      "name": "PHILLIPS 66",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "VLO",
+      "name": "VALERO ENERGY CORP",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "GD",
+      "name": "GENERAL DYNAMICS CORP",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "PWR",
+      "name": "QUANTA SERVICES INC",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "MDLZ",
+      "name": "MONDELEZ INTERNATIONAL CLASS A",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "WMB",
+      "name": "WILLIAMS",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "CL",
+      "name": "COLGATE-PALMOLIVE",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "CEG",
+      "name": "CONSTELLATION ENERGY CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "EOG",
+      "name": "EOG RESOURCES",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "GM",
+      "name": "GENERAL MOTORS",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "NOC",
+      "name": "NORTHROP GRUMMAN CORP",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "INTU",
+      "name": "INTUIT",
+      "reason": "Consumer/professional income-tax preparation software (TurboTax)"
+    },
+    {
+      "symbol": "SLB",
+      "name": "SLB",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "HON",
+      "name": "HONEYWELL INTERNATIONAL INC",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "AEP",
+      "name": "AMERICAN ELECTRIC POWER INC",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "KMI",
+      "name": "KINDER MORGAN",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "MNST",
+      "name": "MONSTER BEVERAGE",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "TRGP",
+      "name": "TARGA RESOURCES",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "D",
+      "name": "DOMINION ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "CMI",
+      "name": "CUMMINS INC",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "NUE",
+      "name": "NUCOR",
+      "reason": "Owns natural-gas production operations (2025 10-K and 2026 10-Q)"
+    },
+    {
+      "symbol": "PCAR",
+      "name": "PACCAR INC",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "OKE",
+      "name": "ONEOK",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "HONA",
+      "name": "HONEYWELL AEROSPACE INC",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "SRE",
+      "name": "SEMPRA",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "XEL",
+      "name": "XCEL ENERGY INC",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "DAL",
+      "name": "DELTA AIR LINES",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "ETR",
+      "name": "ENTERGY CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "WAB",
+      "name": "WESTINGHOUSE AIR BRAKE TECHNOLOGIE",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "F",
+      "name": "FORD MOTOR CO",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "EXC",
+      "name": "EXELON CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "BE",
+      "name": "BLOOM ENERGY CLASS A",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "CMG",
+      "name": "CHIPOTLE MEXICAN GRILL",
+      "reason": "Restaurant business centered on meat and/or dairy products"
+    },
+    {
+      "symbol": "DVN",
+      "name": "DEVON ENERGY",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "BKR",
+      "name": "BAKER HUGHES CLASS A",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "YUM",
+      "name": "YUM BRANDS",
+      "reason": "Restaurant business centered on meat and/or dairy products"
+    },
+    {
+      "symbol": "ED",
+      "name": "CONSOLIDATED EDISON",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "SYY",
+      "name": "SYSCO",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "OXY",
+      "name": "OCCIDENTAL PETROLEUM CORP",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "KR",
+      "name": "KROGER",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "WEC",
+      "name": "WEC ENERGY GROUP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "VST",
+      "name": "VISTRA",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "PEG",
+      "name": "PUBLIC SERVICE ENTERPRISE GROUP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "FANG",
+      "name": "DIAMONDBACK ENERGY",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "EQT",
+      "name": "EQT",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "AEE",
+      "name": "AMEREN",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "PCG",
+      "name": "PG&E CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "TDY",
+      "name": "TELEDYNE TECHNOLOGIES",
+      "reason": "Combustion turbine-engine manufacturing subsidiary (Teledyne Turbine Engines); excluded conservatively"
+    },
+    {
+      "symbol": "ATO",
+      "name": "ATMOS ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "DTE",
+      "name": "DTE ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "DOV",
+      "name": "DOVER",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "DRI",
+      "name": "DARDEN RESTAURANTS",
+      "reason": "Restaurant business centered on meat and/or dairy products"
+    },
+    {
+      "symbol": "ES",
+      "name": "EVERSOURCE ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "HAL",
+      "name": "HALLIBURTON",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "HSY",
+      "name": "HERSHEY FOODS",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "PPL",
+      "name": "PPL CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "CNP",
+      "name": "CENTERPOINT ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "CASY",
+      "name": "CASEYS GENERAL STORES",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "FE",
+      "name": "FIRSTENERGY CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "EIX",
+      "name": "EDISON INTERNATIONAL",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "KHC",
+      "name": "KRAFT HEINZ",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "CMS",
+      "name": "CMS ENERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "NI",
+      "name": "NISOURCE",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "EXE",
+      "name": "EXPAND ENERGY",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "EVRG",
+      "name": "EVERGY",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG ENERGY INC",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "GIS",
+      "name": "GENERAL MILLS INC",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "LNT",
+      "name": "ALLIANT ENERGY CORP",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "L",
+      "name": "LOEWS",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "TSN",
+      "name": "TYSON FOODS INC CLASS A",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "APA",
+      "name": "APA",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "TPL",
+      "name": "TEXAS PACIFIC LAND",
+      "reason": "Fossil-fuel production, refining, services, transport, or royalties (Energy sector)"
+    },
+    {
+      "symbol": "LYB",
+      "name": "LYONDELLBASELL INDUSTRIES CLASS A",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "TXT",
+      "name": "TEXTRON INC",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "SJM",
+      "name": "JM SMUCKER",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "GNRC",
+      "name": "GENERAC HOLDINGS",
+      "reason": "Manufactures fossil-gas/diesel-powered generators"
+    },
+    {
+      "symbol": "PNW",
+      "name": "PINNACLE WEST",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "HII",
+      "name": "HUNTINGTON INGALLS INDUSTRIES",
+      "reason": "Manufactures combustion-powered vehicles (including heavy equipment, trains, aircraft, ships) or their combustion engines"
+    },
+    {
+      "symbol": "DPZ",
+      "name": "DOMINOS PIZZA",
+      "reason": "Restaurant business centered on meat and/or dairy products"
+    },
+    {
+      "symbol": "AES",
+      "name": "AES",
+      "reason": "Fossil-fuel generation and/or natural-gas utility operations"
+    },
+    {
+      "symbol": "ALB",
+      "name": "ALBEMARLE CORP",
+      "reason": "Material fossil-fuel business or dedicated fossil-fuel equipment/infrastructure segment"
+    },
+    {
+      "symbol": "HRL",
+      "name": "HORMEL FOODS CORP",
+      "reason": "Meat, fish, dairy, or meat-based pet-food production/processing, including owned subsidiaries"
+    },
+    {
+      "symbol": "HOLX",
+      "name": "HOLOGIC INC",
+      "reason": "Acquisition cash/residual holding; no current tradable stock profile"
+    },
+    {
+      "symbol": "SKYD WS",
+      "name": "SKYDANCE EQUITY WARRANTS EXP TH OC",
+      "reason": "Warrant, not a constituent common-stock position"
+    }
+  ],
+  "eligible_but_omitted": [
+    {
+      "symbol": "PHM",
+      "screened_reference_weight": "0.0004758092436800"
+    },
+    {
+      "symbol": "WSM",
+      "screened_reference_weight": "0.0004729951053142"
+    },
+    {
+      "symbol": "JBL",
+      "screened_reference_weight": "0.0004665630587895"
+    },
+    {
+      "symbol": "RF",
+      "screened_reference_weight": "0.0004518096280287"
+    },
+    {
+      "symbol": "COIN",
+      "screened_reference_weight": "0.0004500844308255"
+    },
+    {
+      "symbol": "Q",
+      "screened_reference_weight": "0.0004379365008297"
+    },
+    {
+      "symbol": "VTRS",
+      "screened_reference_weight": "0.0004378841664338"
+    },
+    {
+      "symbol": "LUV",
+      "screened_reference_weight": "0.0004358983880371"
+    },
+    {
+      "symbol": "SW",
+      "screened_reference_weight": "0.0004315194010431"
+    },
+    {
+      "symbol": "HUBB",
+      "screened_reference_weight": "0.0004313023596953"
+    },
+    {
+      "symbol": "TROW",
+      "screened_reference_weight": "0.0004290491912416"
+    },
+    {
+      "symbol": "SYF",
+      "screened_reference_weight": "0.0004284422255015"
+    },
+    {
+      "symbol": "BRO",
+      "screened_reference_weight": "0.0004256789404473"
+    },
+    {
+      "symbol": "CDW",
+      "screened_reference_weight": "0.0004226023617445"
+    },
+    {
+      "symbol": "XYL",
+      "screened_reference_weight": "0.0004224316947887"
+    },
+    {
+      "symbol": "PKG",
+      "screened_reference_weight": "0.0004198479463166"
+    },
+    {
+      "symbol": "EFX",
+      "screened_reference_weight": "0.0004111821729785"
+    },
+    {
+      "symbol": "IFF",
+      "screened_reference_weight": "0.0004103685144704"
+    },
+    {
+      "symbol": "FOXA",
+      "screened_reference_weight": "0.0004077841226979"
+    },
+    {
+      "symbol": "PFG",
+      "screened_reference_weight": "0.0004076790881003"
+    },
+    {
+      "symbol": "GPN",
+      "screened_reference_weight": "0.0004070888781209"
+    },
+    {
+      "symbol": "DOW",
+      "screened_reference_weight": "0.0004069325853468"
+    },
+    {
+      "symbol": "PTC",
+      "screened_reference_weight": "0.0004031171823348"
+    },
+    {
+      "symbol": "BR",
+      "screened_reference_weight": "0.0004019458576237"
+    },
+    {
+      "symbol": "STZ",
+      "screened_reference_weight": "0.0003997931859365"
+    },
+    {
+      "symbol": "DD",
+      "screened_reference_weight": "0.0003992999581450"
+    },
+    {
+      "symbol": "AMCR",
+      "screened_reference_weight": "0.0003975428306066"
+    },
+    {
+      "symbol": "ZBH",
+      "screened_reference_weight": "0.0003975385739576"
+    },
+    {
+      "symbol": "INCY",
+      "screened_reference_weight": "0.0003940719836731"
+    },
+    {
+      "symbol": "TSCO",
+      "screened_reference_weight": "0.0003934494604203"
+    },
+    {
+      "symbol": "BBY",
+      "screened_reference_weight": "0.0003895431781567"
+    },
+    {
+      "symbol": "FTV",
+      "screened_reference_weight": "0.0003763602863285"
+    },
+    {
+      "symbol": "SWKS",
+      "screened_reference_weight": "0.0003735252648581"
+    },
+    {
+      "symbol": "SBAC",
+      "screened_reference_weight": "0.0003557089146343"
+    },
+    {
+      "symbol": "SNA",
+      "screened_reference_weight": "0.0003543529066142"
+    },
+    {
+      "symbol": "KEY",
+      "screened_reference_weight": "0.0003509414711677"
+    },
+    {
+      "symbol": "FFIV",
+      "screened_reference_weight": "0.0003450646255994"
+    },
+    {
+      "symbol": "IP",
+      "screened_reference_weight": "0.0003427082375150"
+    },
+    {
+      "symbol": "CF",
+      "screened_reference_weight": "0.0003413235783731"
+    },
+    {
+      "symbol": "ESS",
+      "screened_reference_weight": "0.0003403375867068"
+    },
+    {
+      "symbol": "WRB",
+      "screened_reference_weight": "0.0003389383582129"
+    },
+    {
+      "symbol": "BALL",
+      "screened_reference_weight": "0.0003349715207233"
+    },
+    {
+      "symbol": "KIM",
+      "screened_reference_weight": "0.0003295305461798"
+    },
+    {
+      "symbol": "CHTR",
+      "screened_reference_weight": "0.0003246862809630"
+    },
+    {
+      "symbol": "MAS",
+      "screened_reference_weight": "0.0003246106984970"
+    },
+    {
+      "symbol": "JBHT",
+      "screened_reference_weight": "0.0003242474889177"
+    },
+    {
+      "symbol": "HST",
+      "screened_reference_weight": "0.0003241659698048"
+    },
+    {
+      "symbol": "CHRW",
+      "screened_reference_weight": "0.0003241494857347"
+    },
+    {
+      "symbol": "NDSN",
+      "screened_reference_weight": "0.0003238783639737"
+    },
+    {
+      "symbol": "J",
+      "screened_reference_weight": "0.0003237587889611"
+    },
+    {
+      "symbol": "GPC",
+      "screened_reference_weight": "0.0003226257923870"
+    },
+    {
+      "symbol": "RVTY",
+      "screened_reference_weight": "0.0003185829977651"
+    },
+    {
+      "symbol": "IEX",
+      "screened_reference_weight": "0.0003164330158832"
+    },
+    {
+      "symbol": "SWK",
+      "screened_reference_weight": "0.0003161534334687"
+    },
+    {
+      "symbol": "LEN",
+      "screened_reference_weight": "0.0003146483297193"
+    },
+    {
+      "symbol": "LDOS",
+      "screened_reference_weight": "0.0003121175854273"
+    },
+    {
+      "symbol": "GEN",
+      "screened_reference_weight": "0.0003098037075293"
+    },
+    {
+      "symbol": "ALLE",
+      "screened_reference_weight": "0.0003077435639115"
+    },
+    {
+      "symbol": "CRL",
+      "screened_reference_weight": "0.0003040345111193"
+    },
+    {
+      "symbol": "FSLR",
+      "screened_reference_weight": "0.0003037520229098"
+    },
+    {
+      "symbol": "TYL",
+      "screened_reference_weight": "0.0003036460578432"
+    },
+    {
+      "symbol": "AIZ",
+      "screened_reference_weight": "0.0003016266641783"
+    },
+    {
+      "symbol": "ZBRA",
+      "screened_reference_weight": "0.0002959331566169"
+    },
+    {
+      "symbol": "EG",
+      "screened_reference_weight": "0.0002935705065411"
+    },
+    {
+      "symbol": "HAS",
+      "screened_reference_weight": "0.0002898764706563"
+    },
+    {
+      "symbol": "FICO",
+      "screened_reference_weight": "0.0002888968128051"
+    },
+    {
+      "symbol": "NVR",
+      "screened_reference_weight": "0.0002871628301787"
+    },
+    {
+      "symbol": "RL",
+      "screened_reference_weight": "0.0002845510932749"
+    },
+    {
+      "symbol": "WY",
+      "screened_reference_weight": "0.0002833358706372"
+    },
+    {
+      "symbol": "INVH",
+      "screened_reference_weight": "0.0002824997619704"
+    },
+    {
+      "symbol": "AVY",
+      "screened_reference_weight": "0.0002749989689993"
+    },
+    {
+      "symbol": "FIS",
+      "screened_reference_weight": "0.0002745615009040"
+    },
+    {
+      "symbol": "FDXF",
+      "screened_reference_weight": "0.0002732918274488"
+    },
+    {
+      "symbol": "DOC",
+      "screened_reference_weight": "0.0002727595754771"
+    },
+    {
+      "symbol": "BG",
+      "screened_reference_weight": "0.0002717342947397"
+    },
+    {
+      "symbol": "CSGP",
+      "screened_reference_weight": "0.0002670408012964"
+    },
+    {
+      "symbol": "BAX",
+      "screened_reference_weight": "0.0002613959963183"
+    },
+    {
+      "symbol": "RDDT",
+      "screened_reference_weight": "0.0002587343889502"
+    },
+    {
+      "symbol": "MAA",
+      "screened_reference_weight": "0.0002572489781048"
+    },
+    {
+      "symbol": "CLX",
+      "screened_reference_weight": "0.0002538412178904"
+    },
+    {
+      "symbol": "SMCI",
+      "screened_reference_weight": "0.0002523494809549"
+    },
+    {
+      "symbol": "GDDY",
+      "screened_reference_weight": "0.0002463776871976"
+    },
+    {
+      "symbol": "AKAM",
+      "screened_reference_weight": "0.0002457792319236"
+    },
+    {
+      "symbol": "TRMB",
+      "screened_reference_weight": "0.0002454687837846"
+    },
+    {
+      "symbol": "JKHY",
+      "screened_reference_weight": "0.0002440807702408"
+    },
+    {
+      "symbol": "IVZ",
+      "screened_reference_weight": "0.0002415537550590"
+    },
+    {
+      "symbol": "SOLV",
+      "screened_reference_weight": "0.0002383998775248"
+    },
+    {
+      "symbol": "REG",
+      "screened_reference_weight": "0.0002383705013808"
+    },
+    {
+      "symbol": "MKC",
+      "screened_reference_weight": "0.0002379799579563"
+    },
+    {
+      "symbol": "ECHO",
+      "screened_reference_weight": "0.0002319454606984"
+    },
+    {
+      "symbol": "COO",
+      "screened_reference_weight": "0.0002291632571963"
+    },
+    {
+      "symbol": "GL",
+      "screened_reference_weight": "0.0002281014446004"
+    },
+    {
+      "symbol": "DECK",
+      "screened_reference_weight": "0.0002234772478401"
+    },
+    {
+      "symbol": "IT",
+      "screened_reference_weight": "0.0002223969315875"
+    },
+    {
+      "symbol": "PNR",
+      "screened_reference_weight": "0.0002208893992086"
+    },
+    {
+      "symbol": "TKO",
+      "screened_reference_weight": "0.0002189031597833"
+    },
+    {
+      "symbol": "ROL",
+      "screened_reference_weight": "0.0002160820312775"
+    },
+    {
+      "symbol": "FDS",
+      "screened_reference_weight": "0.0002159686636771"
+    },
+    {
+      "symbol": "TECH",
+      "screened_reference_weight": "0.0002151870092767"
+    },
+    {
+      "symbol": "LULU",
+      "screened_reference_weight": "0.0002127077504930"
+    },
+    {
+      "symbol": "LII",
+      "screened_reference_weight": "0.0002077347396593"
+    },
+    {
+      "symbol": "ALGN",
+      "screened_reference_weight": "0.0002069335173418"
+    },
+    {
+      "symbol": "UDR",
+      "screened_reference_weight": "0.0002029172361099"
+    },
+    {
+      "symbol": "LVS",
+      "screened_reference_weight": "0.0002012778320814"
+    },
+    {
+      "symbol": "BXP",
+      "screened_reference_weight": "0.0001933247699991"
+    },
+    {
+      "symbol": "BEN",
+      "screened_reference_weight": "0.0001901968137548"
+    },
+    {
+      "symbol": "UHS",
+      "screened_reference_weight": "0.0001883197357664"
+    },
+    {
+      "symbol": "CPT",
+      "screened_reference_weight": "0.0001877675128632"
+    },
+    {
+      "symbol": "PODD",
+      "screened_reference_weight": "0.0001817378107565"
+    },
+    {
+      "symbol": "NWSA",
+      "screened_reference_weight": "0.0001789668443558"
+    },
+    {
+      "symbol": "FRT",
+      "screened_reference_weight": "0.0001727773671140"
+    },
+    {
+      "symbol": "HSIC",
+      "screened_reference_weight": "0.0001612564358276"
+    },
+    {
+      "symbol": "FOX",
+      "screened_reference_weight": "0.0001493962824105"
+    },
+    {
+      "symbol": "APTV",
+      "screened_reference_weight": "0.0001493347595770"
+    },
+    {
+      "symbol": "NCLH",
+      "screened_reference_weight": "0.0001470683137981"
+    },
+    {
+      "symbol": "AOS",
+      "screened_reference_weight": "0.0001397935808181"
+    },
+    {
+      "symbol": "ERIE",
+      "screened_reference_weight": "0.0001366531693022"
+    },
+    {
+      "symbol": "ARE",
+      "screened_reference_weight": "0.0001284511392942"
+    },
+    {
+      "symbol": "MOS",
+      "screened_reference_weight": "0.0001262315300433"
+    },
+    {
+      "symbol": "WYNN",
+      "screened_reference_weight": "0.0001230104185799"
+    },
+    {
+      "symbol": "MGM",
+      "screened_reference_weight": "0.0001171156013379"
+    },
+    {
+      "symbol": "DVA",
+      "screened_reference_weight": "0.0001049120455074"
+    },
+    {
+      "symbol": "BF.B",
+      "screened_reference_weight": "0.0000977503131864"
+    },
+    {
+      "symbol": "SKYD",
+      "screened_reference_weight": "0.0000679781553874"
+    },
+    {
+      "symbol": "NWS",
+      "screened_reference_weight": "0.0000656790986939"
+    }
+  ],
+  "notes": [
+    "The primary chart should track the 274-stock basket, not silently substitute the full 399-line screened reference.",
+    "Coverage and active share describe construction weights, not a performance guarantee or correlation forecast.",
+    "The excluded holding list also contains an acquisition residual and a warrant; it is not a count of distinct excluded operating companies.",
+    "The broad interpretation includes subsidiaries, restaurants, meat-based pet food, fossil-fuel utilities and selected dedicated suppliers, aircraft, ships, trains and heavy equipment.",
+    "This is a custom screen, not a certified vegan fund or a guarantee of zero indirect exposure."
+  ]
+}

@@ -1,0 +1,1933 @@
+{
+  "schema_version": 1,
+  "basket_id": "screened-us-large-cap-2026-11-30-v1",
+  "display_name": "Custom screened U.S. large-cap basket",
+  "formation_date": "2026-11-30",
+  "reference_holdings_date": "2026-11-27",
+  "reference_holdings_url": "https://www.ishares.com/us/products/239726/ishares-core-s-p-500-etf/latest-holdings.csv",
+  "constituent_count": 274,
+  "weight_units_denominator": 100000,
+  "weight_semantics": "Initial weights of the implemented sampled basket. Future weights drift with prices; these are not live brokerage holdings.",
+  "performance_baseline": null,
+  "baseline_status": "not_initialized",
+  "constituents": [
+    {
+      "symbol": "AAPL",
+      "name": "APPLE",
+      "sector": "Information Technology",
+      "initial_weight_units": 9877,
+      "initial_weight": "0.09877"
+    },
+    {
+      "symbol": "MSFT",
+      "name": "MICROSOFT",
+      "sector": "Information Technology",
+      "initial_weight_units": 6909,
+      "initial_weight": "0.06909"
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Information Technology",
+      "initial_weight_units": 6875,
+      "initial_weight": "0.06875"
+    },
+    {
+      "symbol": "AMZN",
+      "name": "AMAZON.COM INC",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 4709,
+      "initial_weight": "0.04709"
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "ALPHABET CLASS A",
+      "sector": "Communication",
+      "initial_weight_units": 3047,
+      "initial_weight": "0.03047"
+    },
+    {
+      "symbol": "AVGO",
+      "name": "BROADCOM INC",
+      "sector": "Information Technology",
+      "initial_weight_units": 2806,
+      "initial_weight": "0.02806"
+    },
+    {
+      "symbol": "META",
+      "name": "META PLATFORMS CLASS A",
+      "sector": "Communication",
+      "initial_weight_units": 2619,
+      "initial_weight": "0.02619"
+    },
+    {
+      "symbol": "GOOG",
+      "name": "ALPHABET CLASS C",
+      "sector": "Communication",
+      "initial_weight_units": 2446,
+      "initial_weight": "0.02446"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "TESLA INC",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 2129,
+      "initial_weight": "0.02129"
+    },
+    {
+      "symbol": "LLY",
+      "name": "ELI LILLY",
+      "sector": "Health Care",
+      "initial_weight_units": 2104,
+      "initial_weight": "0.02104"
+    },
+    {
+      "symbol": "JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "sector": "Financials",
+      "initial_weight_units": 1622,
+      "initial_weight": "0.01622"
+    },
+    {
+      "symbol": "V",
+      "name": "VISA CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 1383,
+      "initial_weight": "0.01383"
+    },
+    {
+      "symbol": "MU",
+      "name": "MICRON TECHNOLOGY",
+      "sector": "Information Technology",
+      "initial_weight_units": 1381,
+      "initial_weight": "0.01381"
+    },
+    {
+      "symbol": "AMD",
+      "name": "ADVANCED MICRO DEVICES",
+      "sector": "Information Technology",
+      "initial_weight_units": 1310,
+      "initial_weight": "0.0131"
+    },
+    {
+      "symbol": "JNJ",
+      "name": "JOHNSON & JOHNSON",
+      "sector": "Health Care",
+      "initial_weight_units": 1255,
+      "initial_weight": "0.01255"
+    },
+    {
+      "symbol": "MA",
+      "name": "MASTERCARD CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 1020,
+      "initial_weight": "0.0102"
+    },
+    {
+      "symbol": "ABBV",
+      "name": "ABBVIE",
+      "sector": "Health Care",
+      "initial_weight_units": 975,
+      "initial_weight": "0.00975"
+    },
+    {
+      "symbol": "PG",
+      "name": "PROCTER & GAMBLE",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 760,
+      "initial_weight": "0.0076"
+    },
+    {
+      "symbol": "PLTR",
+      "name": "PALANTIR TECHNOLOGIES CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 749,
+      "initial_weight": "0.00749"
+    },
+    {
+      "symbol": "CSCO",
+      "name": "CISCO SYSTEMS INC",
+      "sector": "Information Technology",
+      "initial_weight_units": 724,
+      "initial_weight": "0.00724"
+    },
+    {
+      "symbol": "HD",
+      "name": "HOME DEPOT",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 683,
+      "initial_weight": "0.00683"
+    },
+    {
+      "symbol": "MRK",
+      "name": "MERCK & CO",
+      "sector": "Health Care",
+      "initial_weight_units": 660,
+      "initial_weight": "0.0066"
+    },
+    {
+      "symbol": "BAC",
+      "name": "BANK OF AMERICA",
+      "sector": "Financials",
+      "initial_weight_units": 604,
+      "initial_weight": "0.00604"
+    },
+    {
+      "symbol": "UNH",
+      "name": "UNITEDHEALTH GROUP",
+      "sector": "Health Care",
+      "initial_weight_units": 597,
+      "initial_weight": "0.00597"
+    },
+    {
+      "symbol": "PANW",
+      "name": "PALO ALTO NETWORKS",
+      "sector": "Information Technology",
+      "initial_weight_units": 566,
+      "initial_weight": "0.00566"
+    },
+    {
+      "symbol": "PM",
+      "name": "PHILIP MORRIS INTERNATIONAL",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 554,
+      "initial_weight": "0.00554"
+    },
+    {
+      "symbol": "INTC",
+      "name": "INTEL CORPORATION",
+      "sector": "Information Technology",
+      "initial_weight_units": 540,
+      "initial_weight": "0.0054"
+    },
+    {
+      "symbol": "TXN",
+      "name": "TEXAS INSTRUMENT",
+      "sector": "Information Technology",
+      "initial_weight_units": 488,
+      "initial_weight": "0.00488"
+    },
+    {
+      "symbol": "AMGN",
+      "name": "AMGEN INC",
+      "sector": "Health Care",
+      "initial_weight_units": 486,
+      "initial_weight": "0.00486"
+    },
+    {
+      "symbol": "AMAT",
+      "name": "APPLIED MATERIAL",
+      "sector": "Information Technology",
+      "initial_weight_units": 484,
+      "initial_weight": "0.00484"
+    },
+    {
+      "symbol": "NFLX",
+      "name": "NETFLIX",
+      "sector": "Communication",
+      "initial_weight_units": 481,
+      "initial_weight": "0.00481"
+    },
+    {
+      "symbol": "TMO",
+      "name": "THERMO FISHER SCIENTIFIC",
+      "sector": "Health Care",
+      "initial_weight_units": 478,
+      "initial_weight": "0.00478"
+    },
+    {
+      "symbol": "WFC",
+      "name": "WELLS FARGO",
+      "sector": "Financials",
+      "initial_weight_units": 471,
+      "initial_weight": "0.00471"
+    },
+    {
+      "symbol": "LIN",
+      "name": "LINDE PLC",
+      "sector": "Materials",
+      "initial_weight_units": 465,
+      "initial_weight": "0.00465"
+    },
+    {
+      "symbol": "LRCX",
+      "name": "LAM RESEARCH",
+      "sector": "Information Technology",
+      "initial_weight_units": 457,
+      "initial_weight": "0.00457"
+    },
+    {
+      "symbol": "GS",
+      "name": "GOLDMAN SACHS GROUP",
+      "sector": "Financials",
+      "initial_weight_units": 448,
+      "initial_weight": "0.00448"
+    },
+    {
+      "symbol": "IBM",
+      "name": "INTERNATIONAL BUSINESS MACHINES CO",
+      "sector": "Information Technology",
+      "initial_weight_units": 443,
+      "initial_weight": "0.00443"
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CROWDSTRIKE HOLDINGS CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 419,
+      "initial_weight": "0.00419"
+    },
+    {
+      "symbol": "DIS",
+      "name": "WALT DISNEY",
+      "sector": "Communication",
+      "initial_weight_units": 416,
+      "initial_weight": "0.00416"
+    },
+    {
+      "symbol": "GILD",
+      "name": "GILEAD SCIENCES",
+      "sector": "Health Care",
+      "initial_weight_units": 416,
+      "initial_weight": "0.00416"
+    },
+    {
+      "symbol": "ORCL",
+      "name": "ORACLE",
+      "sector": "Information Technology",
+      "initial_weight_units": 399,
+      "initial_weight": "0.00399"
+    },
+    {
+      "symbol": "MS",
+      "name": "MORGAN STANLEY",
+      "sector": "Financials",
+      "initial_weight_units": 387,
+      "initial_weight": "0.00387"
+    },
+    {
+      "symbol": "VZ",
+      "name": "VERIZON COMMUNICATIONS INC",
+      "sector": "Communication",
+      "initial_weight_units": 375,
+      "initial_weight": "0.00375"
+    },
+    {
+      "symbol": "C",
+      "name": "CITIGROUP",
+      "sector": "Financials",
+      "initial_weight_units": 368,
+      "initial_weight": "0.00368"
+    },
+    {
+      "symbol": "QCOM",
+      "name": "QUALCOMM",
+      "sector": "Information Technology",
+      "initial_weight_units": 363,
+      "initial_weight": "0.00363"
+    },
+    {
+      "symbol": "APH",
+      "name": "AMPHENOL CORP CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 352,
+      "initial_weight": "0.00352"
+    },
+    {
+      "symbol": "KLAC",
+      "name": "KLA",
+      "sector": "Information Technology",
+      "initial_weight_units": 349,
+      "initial_weight": "0.00349"
+    },
+    {
+      "symbol": "ANET",
+      "name": "ARISTA NETWORKS",
+      "sector": "Information Technology",
+      "initial_weight_units": 347,
+      "initial_weight": "0.00347"
+    },
+    {
+      "symbol": "WELL",
+      "name": "WELLTOWER",
+      "sector": "Real Estate",
+      "initial_weight_units": 341,
+      "initial_weight": "0.00341"
+    },
+    {
+      "symbol": "UNP",
+      "name": "UNION PACIFIC",
+      "sector": "Industrials",
+      "initial_weight_units": 336,
+      "initial_weight": "0.00336"
+    },
+    {
+      "symbol": "ADI",
+      "name": "ANALOG DEVICES",
+      "sector": "Information Technology",
+      "initial_weight_units": 320,
+      "initial_weight": "0.0032"
+    },
+    {
+      "symbol": "BLK",
+      "name": "BLACKROCK",
+      "sector": "Financials",
+      "initial_weight_units": 319,
+      "initial_weight": "0.00319"
+    },
+    {
+      "symbol": "AXP",
+      "name": "AMERICAN EXPRESS",
+      "sector": "Financials",
+      "initial_weight_units": 316,
+      "initial_weight": "0.00316"
+    },
+    {
+      "symbol": "PFE",
+      "name": "PFIZER",
+      "sector": "Health Care",
+      "initial_weight_units": 309,
+      "initial_weight": "0.00309"
+    },
+    {
+      "symbol": "CRM",
+      "name": "SALESFORCE",
+      "sector": "Information Technology",
+      "initial_weight_units": 308,
+      "initial_weight": "0.00308"
+    },
+    {
+      "symbol": "T",
+      "name": "AT&T",
+      "sector": "Communication",
+      "initial_weight_units": 302,
+      "initial_weight": "0.00302"
+    },
+    {
+      "symbol": "TJX",
+      "name": "TJX",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 302,
+      "initial_weight": "0.00302"
+    },
+    {
+      "symbol": "SCHW",
+      "name": "CHARLES SCHWAB",
+      "sector": "Financials",
+      "initial_weight_units": 290,
+      "initial_weight": "0.0029"
+    },
+    {
+      "symbol": "ISRG",
+      "name": "INTUITIVE SURGICAL",
+      "sector": "Health Care",
+      "initial_weight_units": 289,
+      "initial_weight": "0.00289"
+    },
+    {
+      "symbol": "ACN",
+      "name": "ACCENTURE PLC CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 281,
+      "initial_weight": "0.00281"
+    },
+    {
+      "symbol": "DHR",
+      "name": "DANAHER",
+      "sector": "Health Care",
+      "initial_weight_units": 272,
+      "initial_weight": "0.00272"
+    },
+    {
+      "symbol": "SPGI",
+      "name": "S&P GLOBAL",
+      "sector": "Financials",
+      "initial_weight_units": 265,
+      "initial_weight": "0.00265"
+    },
+    {
+      "symbol": "PGR",
+      "name": "PROGRESSIVE",
+      "sector": "Financials",
+      "initial_weight_units": 264,
+      "initial_weight": "0.00264"
+    },
+    {
+      "symbol": "UBER",
+      "name": "UBER TECHNOLOGIES",
+      "sector": "Industrials",
+      "initial_weight_units": 259,
+      "initial_weight": "0.00259"
+    },
+    {
+      "symbol": "VRTX",
+      "name": "VERTEX PHARMACEUTICALS",
+      "sector": "Health Care",
+      "initial_weight_units": 258,
+      "initial_weight": "0.00258"
+    },
+    {
+      "symbol": "CB",
+      "name": "CHUBB",
+      "sector": "Financials",
+      "initial_weight_units": 254,
+      "initial_weight": "0.00254"
+    },
+    {
+      "symbol": "LOW",
+      "name": "LOWES COMPANIES INC",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 252,
+      "initial_weight": "0.00252"
+    },
+    {
+      "symbol": "MO",
+      "name": "ALTRIA GROUP",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 244,
+      "initial_weight": "0.00244"
+    },
+    {
+      "symbol": "ADP",
+      "name": "AUTOMATIC DATA PROCESSING",
+      "sector": "Industrials",
+      "initial_weight_units": 241,
+      "initial_weight": "0.00241"
+    },
+    {
+      "symbol": "ETN",
+      "name": "EATON PLC",
+      "sector": "Industrials",
+      "initial_weight_units": 241,
+      "initial_weight": "0.00241"
+    },
+    {
+      "symbol": "MCK",
+      "name": "MCKESSON CORP",
+      "sector": "Health Care",
+      "initial_weight_units": 238,
+      "initial_weight": "0.00238"
+    },
+    {
+      "symbol": "BMY",
+      "name": "BRISTOL MYERS SQUIBB",
+      "sector": "Health Care",
+      "initial_weight_units": 237,
+      "initial_weight": "0.00237"
+    },
+    {
+      "symbol": "MRVL",
+      "name": "MARVELL TECHNOLOGY",
+      "sector": "Information Technology",
+      "initial_weight_units": 234,
+      "initial_weight": "0.00234"
+    },
+    {
+      "symbol": "PLD",
+      "name": "PROLOGIS REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 229,
+      "initial_weight": "0.00229"
+    },
+    {
+      "symbol": "MDT",
+      "name": "MEDTRONIC PLC",
+      "sector": "Health Care",
+      "initial_weight_units": 222,
+      "initial_weight": "0.00222"
+    },
+    {
+      "symbol": "SYK",
+      "name": "STRYKER",
+      "sector": "Health Care",
+      "initial_weight_units": 222,
+      "initial_weight": "0.00222"
+    },
+    {
+      "symbol": "STX",
+      "name": "SEAGATE TECHNOLOGY HOLDINGS PLC",
+      "sector": "Information Technology",
+      "initial_weight_units": 220,
+      "initial_weight": "0.0022"
+    },
+    {
+      "symbol": "PH",
+      "name": "PARKER-HANNIFIN",
+      "sector": "Industrials",
+      "initial_weight_units": 219,
+      "initial_weight": "0.00219"
+    },
+    {
+      "symbol": "COF",
+      "name": "CAPITAL ONE FINANCIAL CORP",
+      "sector": "Financials",
+      "initial_weight_units": 216,
+      "initial_weight": "0.00216"
+    },
+    {
+      "symbol": "BKNG",
+      "name": "BOOKING HOLDINGS",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 215,
+      "initial_weight": "0.00215"
+    },
+    {
+      "symbol": "NEM",
+      "name": "NEWMONT",
+      "sector": "Materials",
+      "initial_weight_units": 214,
+      "initial_weight": "0.00214"
+    },
+    {
+      "symbol": "CME",
+      "name": "CME GROUP CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 214,
+      "initial_weight": "0.00214"
+    },
+    {
+      "symbol": "APP",
+      "name": "APPLOVIN CLASS A",
+      "sector": "Communication",
+      "initial_weight_units": 206,
+      "initial_weight": "0.00206"
+    },
+    {
+      "symbol": "CVS",
+      "name": "CVS HEALTH",
+      "sector": "Health Care",
+      "initial_weight_units": 201,
+      "initial_weight": "0.00201"
+    },
+    {
+      "symbol": "WDC",
+      "name": "WESTERN DIGITAL CORP",
+      "sector": "Information Technology",
+      "initial_weight_units": 201,
+      "initial_weight": "0.00201"
+    },
+    {
+      "symbol": "MRSH",
+      "name": "MARSH",
+      "sector": "Financials",
+      "initial_weight_units": 198,
+      "initial_weight": "0.00198"
+    },
+    {
+      "symbol": "BNY",
+      "name": "BANK OF NEW YORK MELLON CORP",
+      "sector": "Financials",
+      "initial_weight_units": 193,
+      "initial_weight": "0.00193"
+    },
+    {
+      "symbol": "ICE",
+      "name": "INTERCONTINENTAL EXCHANGE INC",
+      "sector": "Financials",
+      "initial_weight_units": 191,
+      "initial_weight": "0.00191"
+    },
+    {
+      "symbol": "SNDK",
+      "name": "SANDISK",
+      "sector": "Information Technology",
+      "initial_weight_units": 190,
+      "initial_weight": "0.0019"
+    },
+    {
+      "symbol": "MMM",
+      "name": "3M",
+      "sector": "Industrials",
+      "initial_weight_units": 188,
+      "initial_weight": "0.00188"
+    },
+    {
+      "symbol": "REGN",
+      "name": "REGENERON PHARMACEUTICALS",
+      "sector": "Health Care",
+      "initial_weight_units": 185,
+      "initial_weight": "0.00185"
+    },
+    {
+      "symbol": "EQIX",
+      "name": "EQUINIX REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 185,
+      "initial_weight": "0.00185"
+    },
+    {
+      "symbol": "NOW",
+      "name": "SERVICENOW",
+      "sector": "Information Technology",
+      "initial_weight_units": 183,
+      "initial_weight": "0.00183"
+    },
+    {
+      "symbol": "DELL",
+      "name": "DELL TECHNOLOGIES INC CLASS C",
+      "sector": "Information Technology",
+      "initial_weight_units": 183,
+      "initial_weight": "0.00183"
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX",
+      "sector": "Industrials",
+      "initial_weight_units": 181,
+      "initial_weight": "0.00181"
+    },
+    {
+      "symbol": "ADBE",
+      "name": "ADOBE INC",
+      "sector": "Information Technology",
+      "initial_weight_units": 178,
+      "initial_weight": "0.00178"
+    },
+    {
+      "symbol": "USB",
+      "name": "US BANCORP",
+      "sector": "Financials",
+      "initial_weight_units": 176,
+      "initial_weight": "0.00176"
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "COMCAST CLASS A",
+      "sector": "Communication",
+      "initial_weight_units": 176,
+      "initial_weight": "0.00176"
+    },
+    {
+      "symbol": "WM",
+      "name": "WASTE MANAGEMENT INC",
+      "sector": "Industrials",
+      "initial_weight_units": 175,
+      "initial_weight": "0.00175"
+    },
+    {
+      "symbol": "BX",
+      "name": "BLACKSTONE",
+      "sector": "Financials",
+      "initial_weight_units": 175,
+      "initial_weight": "0.00175"
+    },
+    {
+      "symbol": "EMR",
+      "name": "EMERSON ELECTRIC",
+      "sector": "Industrials",
+      "initial_weight_units": 173,
+      "initial_weight": "0.00173"
+    },
+    {
+      "symbol": "MSI",
+      "name": "MOTOROLA SOLUTIONS",
+      "sector": "Information Technology",
+      "initial_weight_units": 172,
+      "initial_weight": "0.00172"
+    },
+    {
+      "symbol": "MAR",
+      "name": "MARRIOTT INTERNATIONAL CLASS A",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 172,
+      "initial_weight": "0.00172"
+    },
+    {
+      "symbol": "TT",
+      "name": "TRANE TECHNOLOGIES PLC",
+      "sector": "Industrials",
+      "initial_weight_units": 170,
+      "initial_weight": "0.0017"
+    },
+    {
+      "symbol": "PNC",
+      "name": "PNC FINANCIAL SERVICES GROUP",
+      "sector": "Financials",
+      "initial_weight_units": 169,
+      "initial_weight": "0.00169"
+    },
+    {
+      "symbol": "HWM",
+      "name": "HOWMET AEROSPACE",
+      "sector": "Industrials",
+      "initial_weight_units": 165,
+      "initial_weight": "0.00165"
+    },
+    {
+      "symbol": "AMT",
+      "name": "AMERICAN TOWER REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 164,
+      "initial_weight": "0.00164"
+    },
+    {
+      "symbol": "FTNT",
+      "name": "FORTINET",
+      "sector": "Information Technology",
+      "initial_weight_units": 164,
+      "initial_weight": "0.00164"
+    },
+    {
+      "symbol": "ELV",
+      "name": "ELEVANCE HEALTH",
+      "sector": "Health Care",
+      "initial_weight_units": 163,
+      "initial_weight": "0.00163"
+    },
+    {
+      "symbol": "TRV",
+      "name": "TRAVELERS COMPANIES",
+      "sector": "Financials",
+      "initial_weight_units": 162,
+      "initial_weight": "0.00162"
+    },
+    {
+      "symbol": "MRNA",
+      "name": "MODERNA",
+      "sector": "Health Care",
+      "initial_weight_units": 162,
+      "initial_weight": "0.00162"
+    },
+    {
+      "symbol": "UPS",
+      "name": "UNITED PARCEL SERVICE INC CLASS B",
+      "sector": "Industrials",
+      "initial_weight_units": 161,
+      "initial_weight": "0.00161"
+    },
+    {
+      "symbol": "CDNS",
+      "name": "CADENCE DESIGN SYSTEMS",
+      "sector": "Information Technology",
+      "initial_weight_units": 160,
+      "initial_weight": "0.0016"
+    },
+    {
+      "symbol": "GLW",
+      "name": "CORNING",
+      "sector": "Information Technology",
+      "initial_weight_units": 159,
+      "initial_weight": "0.00159"
+    },
+    {
+      "symbol": "HLT",
+      "name": "HILTON WORLDWIDE HOLDINGS",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 159,
+      "initial_weight": "0.00159"
+    },
+    {
+      "symbol": "JCI",
+      "name": "JOHNSON CONTROLS INTERNATIONAL PLC",
+      "sector": "Industrials",
+      "initial_weight_units": 159,
+      "initial_weight": "0.00159"
+    },
+    {
+      "symbol": "SHW",
+      "name": "SHERWIN WILLIAMS",
+      "sector": "Materials",
+      "initial_weight_units": 158,
+      "initial_weight": "0.00158"
+    },
+    {
+      "symbol": "TMUS",
+      "name": "T MOBILE US INC",
+      "sector": "Communication",
+      "initial_weight_units": 157,
+      "initial_weight": "0.00157"
+    },
+    {
+      "symbol": "SNPS",
+      "name": "SYNOPSYS",
+      "sector": "Information Technology",
+      "initial_weight_units": 154,
+      "initial_weight": "0.00154"
+    },
+    {
+      "symbol": "CTAS",
+      "name": "CINTAS",
+      "sector": "Industrials",
+      "initial_weight_units": 150,
+      "initial_weight": "0.0015"
+    },
+    {
+      "symbol": "ECL",
+      "name": "ECOLAB",
+      "sector": "Materials",
+      "initial_weight_units": 150,
+      "initial_weight": "0.0015"
+    },
+    {
+      "symbol": "RCL",
+      "name": "ROYAL CARIBBEAN GROUP",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 150,
+      "initial_weight": "0.0015"
+    },
+    {
+      "symbol": "TGT",
+      "name": "TARGET CORP",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 149,
+      "initial_weight": "0.00149"
+    },
+    {
+      "symbol": "ORLY",
+      "name": "OREILLY AUTOMOTIVE INC",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 149,
+      "initial_weight": "0.00149"
+    },
+    {
+      "symbol": "SPG",
+      "name": "SIMON PROPERTY GROUP REIT INC",
+      "sector": "Real Estate",
+      "initial_weight_units": 145,
+      "initial_weight": "0.00145"
+    },
+    {
+      "symbol": "ABNB",
+      "name": "AIRBNB CLASS A",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 144,
+      "initial_weight": "0.00144"
+    },
+    {
+      "symbol": "AJG",
+      "name": "ARTHUR J GALLAGHER",
+      "sector": "Financials",
+      "initial_weight_units": 143,
+      "initial_weight": "0.00143"
+    },
+    {
+      "symbol": "AON",
+      "name": "AON PLC CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 141,
+      "initial_weight": "0.00141"
+    },
+    {
+      "symbol": "HCA",
+      "name": "HCA HEALTHCARE",
+      "sector": "Health Care",
+      "initial_weight_units": 141,
+      "initial_weight": "0.00141"
+    },
+    {
+      "symbol": "ITW",
+      "name": "ILLINOIS TOOL INC",
+      "sector": "Industrials",
+      "initial_weight_units": 141,
+      "initial_weight": "0.00141"
+    },
+    {
+      "symbol": "NSC",
+      "name": "NORFOLK SOUTHERN CORP",
+      "sector": "Industrials",
+      "initial_weight_units": 141,
+      "initial_weight": "0.00141"
+    },
+    {
+      "symbol": "FCX",
+      "name": "FREEPORT MCMORAN INC",
+      "sector": "Materials",
+      "initial_weight_units": 139,
+      "initial_weight": "0.00139"
+    },
+    {
+      "symbol": "MCO",
+      "name": "MOODYS CORP",
+      "sector": "Financials",
+      "initial_weight_units": 139,
+      "initial_weight": "0.00139"
+    },
+    {
+      "symbol": "ROST",
+      "name": "ROSS STORES",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 138,
+      "initial_weight": "0.00138"
+    },
+    {
+      "symbol": "CI",
+      "name": "CIGNA",
+      "sector": "Health Care",
+      "initial_weight_units": 137,
+      "initial_weight": "0.00137"
+    },
+    {
+      "symbol": "APD",
+      "name": "AIR PRODUCTS AND CHEMICALS",
+      "sector": "Materials",
+      "initial_weight_units": 136,
+      "initial_weight": "0.00136"
+    },
+    {
+      "symbol": "VRT",
+      "name": "VERTIV HOLDINGS CLASS A",
+      "sector": "Industrials",
+      "initial_weight_units": 132,
+      "initial_weight": "0.00132"
+    },
+    {
+      "symbol": "FDX",
+      "name": "FEDEX CORP",
+      "sector": "Industrials",
+      "initial_weight_units": 131,
+      "initial_weight": "0.00131"
+    },
+    {
+      "symbol": "ALL",
+      "name": "ALLSTATE CORP",
+      "sector": "Financials",
+      "initial_weight_units": 131,
+      "initial_weight": "0.00131"
+    },
+    {
+      "symbol": "COR",
+      "name": "CENCORA",
+      "sector": "Health Care",
+      "initial_weight_units": 129,
+      "initial_weight": "0.00129"
+    },
+    {
+      "symbol": "KMB",
+      "name": "KIMBERLY CLARK",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 128,
+      "initial_weight": "0.00128"
+    },
+    {
+      "symbol": "KKR",
+      "name": "KKR AND CO INC",
+      "sector": "Financials",
+      "initial_weight_units": 127,
+      "initial_weight": "0.00127"
+    },
+    {
+      "symbol": "CAH",
+      "name": "CARDINAL HEALTH",
+      "sector": "Health Care",
+      "initial_weight_units": 126,
+      "initial_weight": "0.00126"
+    },
+    {
+      "symbol": "BSX",
+      "name": "BOSTON SCIENTIFIC",
+      "sector": "Health Care",
+      "initial_weight_units": 126,
+      "initial_weight": "0.00126"
+    },
+    {
+      "symbol": "CRH",
+      "name": "CRH PUBLIC LIMITED PLC",
+      "sector": "Materials",
+      "initial_weight_units": 125,
+      "initial_weight": "0.00125"
+    },
+    {
+      "symbol": "TDG",
+      "name": "TRANSDIGM GROUP",
+      "sector": "Industrials",
+      "initial_weight_units": 124,
+      "initial_weight": "0.00124"
+    },
+    {
+      "symbol": "URI",
+      "name": "UNITED RENTALS",
+      "sector": "Industrials",
+      "initial_weight_units": 124,
+      "initial_weight": "0.00124"
+    },
+    {
+      "symbol": "NXPI",
+      "name": "NXP SEMICONDUCTORS NV",
+      "sector": "Information Technology",
+      "initial_weight_units": 122,
+      "initial_weight": "0.00122"
+    },
+    {
+      "symbol": "DASH",
+      "name": "DOORDASH CLASS A",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 121,
+      "initial_weight": "0.00121"
+    },
+    {
+      "symbol": "TEL",
+      "name": "TE CONNECTIVITY PLC",
+      "sector": "Information Technology",
+      "initial_weight_units": 121,
+      "initial_weight": "0.00121"
+    },
+    {
+      "symbol": "MPWR",
+      "name": "MONOLITHIC POWER SYSTEMS",
+      "sector": "Information Technology",
+      "initial_weight_units": 119,
+      "initial_weight": "0.00119"
+    },
+    {
+      "symbol": "GWW",
+      "name": "WW GRAINGER INC",
+      "sector": "Industrials",
+      "initial_weight_units": 119,
+      "initial_weight": "0.00119"
+    },
+    {
+      "symbol": "FAST",
+      "name": "FASTENAL",
+      "sector": "Industrials",
+      "initial_weight_units": 117,
+      "initial_weight": "0.00117"
+    },
+    {
+      "symbol": "EW",
+      "name": "EDWARDS LIFESCIENCES",
+      "sector": "Health Care",
+      "initial_weight_units": 117,
+      "initial_weight": "0.00117"
+    },
+    {
+      "symbol": "BDX",
+      "name": "BECTON DICKINSON",
+      "sector": "Health Care",
+      "initial_weight_units": 115,
+      "initial_weight": "0.00115"
+    },
+    {
+      "symbol": "TFC",
+      "name": "TRUIST FINANCIAL",
+      "sector": "Financials",
+      "initial_weight_units": 114,
+      "initial_weight": "0.00114"
+    },
+    {
+      "symbol": "DLR",
+      "name": "DIGITAL REALTY TRUST REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 113,
+      "initial_weight": "0.00113"
+    },
+    {
+      "symbol": "APO",
+      "name": "APOLLO GLOBAL MANAGEMENT",
+      "sector": "Financials",
+      "initial_weight_units": 111,
+      "initial_weight": "0.00111"
+    },
+    {
+      "symbol": "O",
+      "name": "REALTY INCOME REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 109,
+      "initial_weight": "0.00109"
+    },
+    {
+      "symbol": "PSA",
+      "name": "PUBLIC STORAGE REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 109,
+      "initial_weight": "0.00109"
+    },
+    {
+      "symbol": "AFL",
+      "name": "AFLAC",
+      "sector": "Financials",
+      "initial_weight_units": 109,
+      "initial_weight": "0.00109"
+    },
+    {
+      "symbol": "IDXX",
+      "name": "IDEXX LABORATORIES",
+      "sector": "Health Care",
+      "initial_weight_units": 109,
+      "initial_weight": "0.00109"
+    },
+    {
+      "symbol": "HPE",
+      "name": "HEWLETT PACKARD ENTERPRISE",
+      "sector": "Information Technology",
+      "initial_weight_units": 109,
+      "initial_weight": "0.00109"
+    },
+    {
+      "symbol": "DDOG",
+      "name": "DATADOG INC CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 107,
+      "initial_weight": "0.00107"
+    },
+    {
+      "symbol": "AZO",
+      "name": "AUTOZONE",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 106,
+      "initial_weight": "0.00106"
+    },
+    {
+      "symbol": "MET",
+      "name": "METLIFE",
+      "sector": "Financials",
+      "initial_weight_units": 104,
+      "initial_weight": "0.00104"
+    },
+    {
+      "symbol": "HOOD",
+      "name": "ROBINHOOD MARKETS CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 103,
+      "initial_weight": "0.00103"
+    },
+    {
+      "symbol": "ADSK",
+      "name": "AUTODESK",
+      "sector": "Information Technology",
+      "initial_weight_units": 102,
+      "initial_weight": "0.00102"
+    },
+    {
+      "symbol": "AME",
+      "name": "AMETEK",
+      "sector": "Industrials",
+      "initial_weight_units": 101,
+      "initial_weight": "0.00101"
+    },
+    {
+      "symbol": "A",
+      "name": "AGILENT TECHNOLOGIES",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "FERG",
+      "name": "FERGUSON ENTERPRISES",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "PYPL",
+      "name": "PAYPAL HOLDINGS",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CVNA",
+      "name": "CARVANA CLASS A",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "KDP",
+      "name": "KEURIG DR PEPPER INC",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "RSG",
+      "name": "REPUBLIC SERVICES",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "LHX",
+      "name": "L3HARRIS TECHNOLOGIES",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "HUM",
+      "name": "HUMANA",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "NDAQ",
+      "name": "NASDAQ INC",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ROP",
+      "name": "ROPER TECHNOLOGIES",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "GRMN",
+      "name": "GARMIN",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "KEYS",
+      "name": "KEYSIGHT TECHNOLOGIES",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "FITB",
+      "name": "FIFTH THIRD BANCORP",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VMRK",
+      "name": "VIVMARK RESIDENTIAL",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VYLR",
+      "name": "VYLOR",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "MSCI",
+      "name": "MSCI",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "LITE",
+      "name": "LUMENTUM HOLDINGS",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VTR",
+      "name": "VENTAS REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "EBAY",
+      "name": "EBAY",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "WAT",
+      "name": "WATERS CORP",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "STT",
+      "name": "STATE STREET",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CARR",
+      "name": "CARRIER GLOBAL",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "NKE",
+      "name": "NIKE CLASS B",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "AMP",
+      "name": "AMERIPRISE FINANCE INC",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "COHR",
+      "name": "COHERENT",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ROK",
+      "name": "ROCKWELL AUTOMATION",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "AIG",
+      "name": "AMERICAN INTERNATIONAL GROUP",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "PRU",
+      "name": "PRUDENTIAL FINANCIAL INC",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "XYZ",
+      "name": "BLOCK CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "IQV",
+      "name": "IQVIA HOLDINGS INC",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VEEV",
+      "name": "VEEVA SYSTEMS CLASS A",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "TTWO",
+      "name": "TAKE TWO INTERACTIVE SOFTWARE",
+      "sector": "Communication",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "DHI",
+      "name": "D R HORTON",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CBRE",
+      "name": "CBRE GROUP CLASS A",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "FIX",
+      "name": "COMFORT SYSTEMS USA",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "BIIB",
+      "name": "BIOGEN",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VMC",
+      "name": "VULCAN MATERIALS",
+      "sector": "Materials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "GEHC",
+      "name": "GE HEALTHCARE TECHNOLOGIES",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "PAYX",
+      "name": "PAYCHEX",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "HIG",
+      "name": "HARTFORD INSURANCE GROUP",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ACGL",
+      "name": "ARCH CAPITAL GROUP",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "WDAY",
+      "name": "WORKDAY CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CIEN",
+      "name": "CIENA",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CBOE",
+      "name": "CBOE GLOBAL MARKETS",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CCL",
+      "name": "CARNIVAL CORP LTD",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CCI",
+      "name": "CROWN CASTLE",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "IBKR",
+      "name": "INTERACTIVE BROKERS GROUP INC CLAS",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "UAL",
+      "name": "UNITED AIRLINES HOLDINGS",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "RMD",
+      "name": "RESMED",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "TER",
+      "name": "TERADYNE",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "OKTA",
+      "name": "OKTA CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "EXR",
+      "name": "EXTRA SPACE STORAGE REIT",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ZTS",
+      "name": "ZOETIS INC CLASS A",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "NTAP",
+      "name": "NETAPP INC",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "P",
+      "name": "EVERPURE INC CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "MTD",
+      "name": "METTLER TOLEDO",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "WTW",
+      "name": "WILLIS TOWERS WATSON",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ODFL",
+      "name": "OLD DOMINION FREIGHT LINE",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "MCHP",
+      "name": "MICROCHIP TECHNOLOGY INC",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "FISV",
+      "name": "FISERV",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ADM",
+      "name": "ARCHER DANIELS MIDLAND",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "MLM",
+      "name": "MARTIN MARIETTA MATERIALS",
+      "sector": "Materials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CNC",
+      "name": "CENTENE CORP",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "DXCM",
+      "name": "DEXCOM INC",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "MTB",
+      "name": "M&T BANK",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "IRM",
+      "name": "IRON MOUNTAIN INC",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ILMN",
+      "name": "ILLUMINA",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "NTRS",
+      "name": "NORTHERN TRUST",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "DG",
+      "name": "DOLLAR GENERAL CORP",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ARES",
+      "name": "ARES MANAGEMENT CLASS A",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "AWK",
+      "name": "AMERICAN WATER WORKS",
+      "sector": "Utilities",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "HBAN",
+      "name": "HUNTINGTON BANCSHARES INC",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "OTIS",
+      "name": "OTIS WORLDWIDE",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CPAY",
+      "name": "CORPAY",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "LH",
+      "name": "LABCORP HOLDINGS",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "STLD",
+      "name": "STEEL DYNAMICS INC",
+      "sector": "Materials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CINF",
+      "name": "CINCINNATI FINANCIAL",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "AXON",
+      "name": "AXON ENTERPRISE",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "HPQ",
+      "name": "HP INC",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "IR",
+      "name": "INGERSOLL RAND",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VLTO",
+      "name": "VERALTO",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "DGX",
+      "name": "QUEST DIAGNOSTICS INC",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "LYV",
+      "name": "LIVE NATION ENTERTAINMENT",
+      "sector": "Communication",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "RJF",
+      "name": "RAYMOND JAMES",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CTSH",
+      "name": "COGNIZANT TECHNOLOGY SOLUTIONS CLA",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "DLTR",
+      "name": "DOLLAR TREE INC",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "TWLO",
+      "name": "TWILIO CLASS A",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "EXPE",
+      "name": "EXPEDIA GROUP",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "EME",
+      "name": "EMCOR GROUP",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CPRT",
+      "name": "COPART",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "PPG",
+      "name": "PPG INDUSTRIES",
+      "sector": "Materials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VICI",
+      "name": "VICI PPTYS INC",
+      "sector": "Real Estate",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ULTA",
+      "name": "ULTA BEAUTY INC",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "EL",
+      "name": "ESTEE LAUDER INC CLASS A",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CHD",
+      "name": "CHURCH AND DWIGHT INC",
+      "sector": "Consumer Staples",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VRSK",
+      "name": "VERISK ANALYTICS",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "CFG",
+      "name": "CITIZENS FINANCIAL GROUP INC",
+      "sector": "Financials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "VRSN",
+      "name": "VERISIGN",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "EXPD",
+      "name": "EXPEDITORS INTERNATIONAL OF WASHIN",
+      "sector": "Industrials",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "ON",
+      "name": "ON SEMICONDUCTOR CORP",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "FLEX",
+      "name": "FLEX LTD",
+      "sector": "Information Technology",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "WST",
+      "name": "WEST PHARMACEUTICAL SERVICES",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "TPR",
+      "name": "TAPESTRY",
+      "sector": "Consumer Discretionary",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "STE",
+      "name": "STERIS",
+      "sector": "Health Care",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    },
+    {
+      "symbol": "OMC",
+      "name": "OMNICOM GROUP INC",
+      "sector": "Communication",
+      "initial_weight_units": 100,
+      "initial_weight": "0.001"
+    }
+  ]
+}
