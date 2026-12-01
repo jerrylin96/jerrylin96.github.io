@@ -9,7 +9,11 @@ permalink: /basket/
 {%- assign constituents = basket.constituents -%}
 {%- assign sectors = constituents | map: "sector" | uniq | sort -%}
 
-<div data-basket-root="true" data-snapshot-url="{{ '/assets/data/basket/snapshot.json' | relative_url }}">
+<div
+  data-basket-root="true"
+  data-basket-id="{{ basket.basket_id | escape }}"
+  data-snapshot-url="{{ '/assets/data/basket/snapshot.json' | relative_url }}"
+>
   <p>
     A custom screened U.S. large-cap equity basket constructed from iShares Core S&amp;P 500 ETF (IVV)
     common-stock weights after excluding fossil-fuel businesses and utilities, income-tax preparation

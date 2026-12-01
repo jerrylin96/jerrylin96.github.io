@@ -232,10 +232,16 @@ class MockDocument {
   }
 }
 
-function buildDashboardDom(constituents, exclusions = [], snapshotUrl = "/assets/data/basket/snapshot.json") {
+function buildDashboardDom(
+  constituents,
+  exclusions = [],
+  snapshotUrl = "/assets/data/basket/snapshot.json",
+  basketId = "screened-us-large-cap-2026-11-30-v1"
+) {
   const doc = new MockDocument();
   const root = doc.createElement("div");
   root.setAttribute("data-basket-root", "true");
+  root.setAttribute("data-basket-id", basketId);
   root.setAttribute("data-snapshot-url", snapshotUrl);
   doc.body.appendChild(root);
 
@@ -1073,6 +1079,36 @@ test("[slice-2] resolveBenchmarkConfig and validateSnapshot enforce full schema,
       {
         ...validInitialized,
         observations: [
+          { ...validInitialized.observations[0], basket_level: null },
+          validInitialized.observations[1],
+        ],
+      },
+      /Baseline observation basket_level/i,
+    ],
+    [
+      {
+        ...validInitialized,
+        observations: [
+          { ...validInitialized.observations[0], basket_level: 600 },
+          validInitialized.observations[1],
+        ],
+      },
+      /Baseline observation basket_level/i,
+    ],
+    [
+      {
+        ...validInitialized,
+        observations: [
+          { ...validInitialized.observations[0], benchmarks: { sp500: 600, spyx: 100, vegn: 100 } },
+          validInitialized.observations[1],
+        ],
+      },
+      /Baseline observation benchmark/i,
+    ],
+    [
+      {
+        ...validInitialized,
+        observations: [
           validInitialized.observations[0],
           { timestamp: "2026-12-02T21:00:00Z", basket_level: 101.2, benchmarks: { sp500: 100.8, spyx: 101.0 } },
         ],
@@ -1175,6 +1211,7 @@ test("[slice-3] build_snapshot unconfigured/outage modes, batching, HTTP 429 Ret
   assert.equal(liveSnap.quotes.LLY.price, 500.0);
   contract.validateSnapshot(liveSnap, basket);
 
+  let outageFetchCalls = 0;
   const staleAfterOutage = await builder.buildSnapshot({
     manifest: basket,
     benchmarksManifest: benchmarks,
@@ -1185,21 +1222,122 @@ test("[slice-3] build_snapshot unconfigured/outage modes, batching, HTTP 429 Ret
       MARKET_DATA_ENDPOINT: "https://api.example.test/v1/quotes",
     },
     previousSnapshot: liveSnap,
-    providerConfig: { maxRetries: 0 },
-    fetchImpl: async () => ({
-      ok: false,
-      status: 503,
-      headers: { get: () => null },
-      async json() {
-        return { error: "upstream_down" };
-      },
-    }),
+    providerConfig: {
+      maxRetries: 0,
+      baselineTimestamp: "2026-12-01T21:00:00Z",
+      baselinePrices,
+    },
+    fetchImpl: async () => {
+      outageFetchCalls += 1;
+      return {
+        ok: false,
+        status: 503,
+        headers: { get: () => null },
+        async json() {
+          return { error: "upstream_down" };
+        },
+      };
+    },
     sleepImpl: async () => {},
   });
+  assert.equal(outageFetchCalls, 1);
   assert.equal(staleAfterOutage.status, "stale");
   assert.equal(staleAfterOutage.freshness, "stale");
   assert.equal(staleAfterOutage.observations.length, liveSnap.observations.length);
   contract.validateSnapshot(staleAfterOutage, basket);
+
+  // Missing baselineConfig must NOT fire live HTTP requests and must preserve initialized previousSnapshot as stale
+  let unconfiguredBaselineFetches = 0;
+  const staleWithoutBaseline = await builder.buildSnapshot({
+    manifest: basket,
+    benchmarksManifest: benchmarks,
+    env: {
+      MARKET_DATA_PROVIDER: "licensed-test-feed",
+      MARKET_DATA_API_KEY: "test-key-not-real",
+      MARKET_DATA_PUBLIC_DISPLAY_ENTITLED: "true",
+      MARKET_DATA_ENDPOINT: "https://api.example.test/v1/quotes",
+    },
+    previousSnapshot: liveSnap,
+    providerConfig: {},
+    fetchImpl: async () => {
+      unconfiguredBaselineFetches += 1;
+      throw new Error("Should not fetch without baseline");
+    },
+  });
+  assert.equal(unconfiguredBaselineFetches, 0);
+  assert.equal(staleWithoutBaseline.status, "stale");
+
+  // Baseline-day initialization (observationTimestamp === baselineTimestamp) & carried-forward per-quote stale flag
+  const t0Snap = await builder.buildSnapshot({
+    manifest: basket,
+    benchmarksManifest: benchmarks,
+    env: {
+      MARKET_DATA_PROVIDER: "licensed-test-feed",
+      MARKET_DATA_API_KEY: "test-key-not-real",
+      MARKET_DATA_PUBLIC_DISPLAY_ENTITLED: "true",
+      MARKET_DATA_ENDPOINT: "https://api.example.test/v1/quotes",
+    },
+    providerConfig: {
+      batchSize: 300,
+      baselineTimestamp: "2026-12-01T21:00:00Z",
+      observationTimestamp: "2026-12-01T21:00:00Z",
+      baselinePrices,
+    },
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => null },
+      async json() {
+        const quotes = Object.fromEntries(
+          Object.entries(baselinePrices).map(([sym, price]) => [
+            sym,
+            { price, currency: "USD", observed_at: "2026-12-01T21:00:00Z" },
+          ])
+        );
+        return { quotes };
+      },
+    }),
+  });
+  assert.equal(t0Snap.status, "ok");
+  assert.equal(t0Snap.observations.length, 1);
+  assert.equal(t0Snap.observations[0].basket_level, 100);
+
+  const carriedSnap = await builder.buildSnapshot({
+    manifest: basket,
+    benchmarksManifest: benchmarks,
+    env: {
+      MARKET_DATA_PROVIDER: "licensed-test-feed",
+      MARKET_DATA_API_KEY: "test-key-not-real",
+      MARKET_DATA_PUBLIC_DISPLAY_ENTITLED: "true",
+      MARKET_DATA_ENDPOINT: "https://api.example.test/v1/quotes",
+    },
+    previousSnapshot: liveSnap,
+    providerConfig: {
+      batchSize: 300,
+      baselineTimestamp: "2026-12-01T21:00:00Z",
+      observationTimestamp: "2026-12-03T21:00:00Z",
+      baselinePrices,
+      allowCarryForward: true,
+      maxStaleSteps: 1,
+    },
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => null },
+      async json() {
+        const quotes = {};
+        for (const [sym, price] of Object.entries(baselinePrices)) {
+          if (sym === "OMC") continue;
+          quotes[sym] = { price: price * 1.08, currency: "USD", observed_at: "2026-12-03T21:00:00Z" };
+        }
+        return { quotes };
+      },
+    }),
+  });
+  assert.equal(carriedSnap.status, "stale");
+  assert.equal(carriedSnap.quotes.OMC.stale, true);
+  assert.equal(carriedSnap.quotes.AAPL.stale, false);
+  assert.equal(carriedSnap.observations.length, 3);
 });
 
 test("[slice-3] build_snapshot --demo-fixture writes synthetic test data only to non-public paths", async () => {
@@ -1627,9 +1765,33 @@ test("[slice-4] basket-dashboard.js renders accessible 4-curve SVG, IVV proxy la
   assert.ok(perf.textContent.includes("Model buy-and-hold"));
   assert.ok(perf.textContent.includes("Price return"));
   assert.ok(perf.textContent.includes("USD"));
+  assert.ok(perf.textContent.includes("2026-12-02T21:00:00Z"), "Expected latest quote observed_at UTC timestamp");
+  assert.ok(perf.textContent.includes("2026-12-02T21:05:00Z"), "Expected snapshot generated_at UTC timestamp");
   assert.ok(perf.textContent.includes("OMC"), "Expected stale symbol OMC disclosed in alert");
   assert.ok(perf.textContent.includes("<img src=x onerror=alert(1)>LicensedFeed"));
   assert.equal(perf.querySelectorAll("img").length, 0, "XSS payload must never instantiate an <img> element");
+
+  // Browser data-basket-id mismatch MUST keep #basket-performance hidden
+  const { doc: mismatchDoc, root: mismatchRoot, perf: mismatchPerf } = buildDashboardDom(
+    basket.constituents,
+    [],
+    "/assets/data/basket/snapshot.json",
+    "mismatched-basket-version"
+  );
+  await dashboard.initBasketDashboard({
+    root: mismatchRoot,
+    document: mismatchDoc,
+    contract,
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return validRealSnapshot;
+      },
+    }),
+  });
+  assert.equal(mismatchPerf.hidden, true);
+  assert.equal(mismatchPerf.children.length, 0);
 });
 
 test("[slice-4] basket-dashboard.js filters, searches, and sorts all 274 holdings with exact weight subtotals", async () => {

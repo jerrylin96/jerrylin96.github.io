@@ -30,6 +30,12 @@ function isProtectedPublicPath(targetPath) {
   );
 }
 
+function writeSnapshotIfRequested(outputPath, snapshot) {
+  if (!outputPath) return;
+  fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
+}
+
 function buildUninitializedSnapshot(manifest, nowIso) {
   return {
     schema_version: 1,
@@ -179,9 +185,11 @@ async function fetchBatchWithBoundedRetry({
     }
 
     if (res.status === 429 && attempt < maxRetries) {
-      const retryHeader = res.headers && typeof res.headers.get === "function" ? res.headers.get("retry-after") : null;
+      const retryHeader =
+        res.headers && typeof res.headers.get === "function" ? res.headers.get("retry-after") : null;
       const parsedSeconds = retryHeader !== null ? Number(retryHeader) : 1;
-      const boundedSeconds = Number.isFinite(parsedSeconds) && parsedSeconds >= 0 ? Math.min(parsedSeconds, 60) : 1;
+      const boundedSeconds =
+        Number.isFinite(parsedSeconds) && parsedSeconds >= 0 ? Math.min(parsedSeconds, 60) : 1;
       await sleepImpl(boundedSeconds * 1000);
       continue;
     }
@@ -190,6 +198,10 @@ async function fetchBatchWithBoundedRetry({
   }
 
   throw new Error("Exhausted market-data retry budget");
+}
+
+function isInitializedSnapshot(snap) {
+  return Boolean(snap && ["ok", "stale", "degraded"].includes(snap.status));
 }
 
 function markPreviousSnapshotStale(previousSnapshot, nowIso, reason) {
@@ -222,10 +234,7 @@ export async function buildSnapshot({
       );
     }
     const demo = validateSnapshot(buildDemoFixtureSnapshot(manifest, benchmarksManifest, nowIso), manifest);
-    if (outputPath) {
-      fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
-      fs.writeFileSync(outputPath, JSON.stringify(demo, null, 2) + "\n", "utf8");
-    }
+    writeSnapshotIfRequested(outputPath, demo);
     return demo;
   }
 
@@ -235,22 +244,37 @@ export async function buildSnapshot({
   const publicEntitled = env.MARKET_DATA_PUBLIC_DISPLAY_ENTITLED === "true";
 
   if (!providerName || !apiKey || !endpoint || !publicEntitled) {
-    const fallback =
-      previousSnapshot && ["ok", "stale", "degraded"].includes(previousSnapshot.status)
-        ? validateSnapshot(
-            markPreviousSnapshotStale(
-              previousSnapshot,
-              nowIso,
-              "Missing market-data credentials or public-display entitlement"
-            ),
-            manifest
-          )
-        : validateSnapshot(buildUninitializedSnapshot(manifest, nowIso), manifest);
+    const fallback = isInitializedSnapshot(previousSnapshot)
+      ? validateSnapshot(
+          markPreviousSnapshotStale(
+            previousSnapshot,
+            nowIso,
+            "Missing market-data credentials or public-display entitlement"
+          ),
+          manifest
+        )
+      : validateSnapshot(buildUninitializedSnapshot(manifest, nowIso), manifest);
 
-    if (outputPath) {
-      fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
-      fs.writeFileSync(outputPath, JSON.stringify(fallback, null, 2) + "\n", "utf8");
-    }
+    writeSnapshotIfRequested(outputPath, fallback);
+    return fallback;
+  }
+
+  // Validate baseline configuration BEFORE firing any upstream HTTP requests
+  const baselineTimestamp = providerConfig.baselineTimestamp;
+  const baselinePrices = providerConfig.baselinePrices;
+  if (!baselineTimestamp || !baselinePrices) {
+    const fallback = isInitializedSnapshot(previousSnapshot)
+      ? validateSnapshot(
+          markPreviousSnapshotStale(
+            previousSnapshot,
+            nowIso,
+            "Missing baselineTimestamp or baselinePrices in providerConfig"
+          ),
+          manifest
+        )
+      : validateSnapshot(buildUninitializedSnapshot(manifest, nowIso), manifest);
+
+    writeSnapshotIfRequested(outputPath, fallback);
     return fallback;
   }
 
@@ -294,32 +318,23 @@ export async function buildSnapshot({
       providerSymbolMap
     );
 
-    const baselineTimestamp = providerConfig.baselineTimestamp;
-    const baselinePrices = providerConfig.baselinePrices;
-    if (!baselineTimestamp || !baselinePrices) {
-      const uninit = validateSnapshot(buildUninitializedSnapshot(manifest, nowIso), manifest);
-      if (outputPath) {
-        fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
-        fs.writeFileSync(outputPath, JSON.stringify(uninit, null, 2) + "\n", "utf8");
-      }
-      return uninit;
+    const obsTimestamp = providerConfig.observationTimestamp || nowIso;
+    if (obsTimestamp < baselineTimestamp) {
+      throw new Error(`observationTimestamp (${obsTimestamp}) cannot precede baselineTimestamp (${baselineTimestamp})`);
     }
 
-    const obsTimestamp = providerConfig.observationTimestamp || nowIso;
     const currentConstituentPrices = {};
-    const standardizedQuotes = {};
+    const rawQuoteMeta = {};
     for (const sym of canonicalConstituents) {
       const q = canonicalQuotes[sym];
       const valid = Boolean(q && typeof q.price === "number" && Number.isFinite(q.price) && q.price > 0);
       if (valid) {
         currentConstituentPrices[sym] = q.price;
       }
-      standardizedQuotes[sym] = {
+      rawQuoteMeta[sym] = {
         price: valid ? q.price : null,
-        currency: "USD",
         observed_at: (q && q.observed_at) || obsTimestamp,
         valid,
-        stale: false,
       };
     }
 
@@ -339,6 +354,40 @@ export async function buildSnapshot({
     );
     const expectedAdj = returnBasis === "total_return" ? "total_return_adjusted" : "split_adjusted";
 
+    const rawObservations =
+      obsTimestamp === baselineTimestamp
+        ? [
+            {
+              timestamp: baselineTimestamp,
+              return_basis: returnBasis,
+              price_basis: priceBasis,
+              adjustment_basis: expectedAdj,
+              currency: "USD",
+              prices: currentConstituentPrices,
+              benchmarks: currentBenchmarks,
+            },
+          ]
+        : [
+            {
+              timestamp: baselineTimestamp,
+              return_basis: returnBasis,
+              price_basis: priceBasis,
+              adjustment_basis: expectedAdj,
+              currency: "USD",
+              prices: baseConstituents,
+              benchmarks: baseBenchmarks,
+            },
+            {
+              timestamp: obsTimestamp,
+              return_basis: returnBasis,
+              price_basis: priceBasis,
+              adjustment_basis: expectedAdj,
+              currency: "USD",
+              prices: currentConstituentPrices,
+              benchmarks: currentBenchmarks,
+            },
+          ];
+
     const computed = computeComparisonSeries({
       manifest,
       benchmarksManifest,
@@ -348,29 +397,75 @@ export async function buildSnapshot({
       sp500IndexSource: providerConfig.sp500IndexSource || null,
       allowCarryForward: Boolean(providerConfig.allowCarryForward),
       maxStaleSteps: Number(providerConfig.maxStaleSteps) || 0,
-      observations: [
-        {
-          timestamp: baselineTimestamp,
-          return_basis: returnBasis,
-          price_basis: priceBasis,
-          adjustment_basis: expectedAdj,
-          currency: "USD",
-          prices: baseConstituents,
-          benchmarks: baseBenchmarks,
-        },
-        {
-          timestamp: obsTimestamp,
-          return_basis: returnBasis,
-          price_basis: priceBasis,
-          adjustment_basis: expectedAdj,
-          currency: "USD",
-          prices: currentConstituentPrices,
-          benchmarks: currentBenchmarks,
-        },
-      ],
+      observations: rawObservations,
     });
 
     const latestObs = computed.observations.at(-1);
+    const staleSet = new Set(latestObs.stale_symbols);
+    const standardizedQuotes = {};
+    for (const sym of canonicalConstituents) {
+      const meta = rawQuoteMeta[sym];
+      const isStaleCarried = staleSet.has(sym);
+      const priorQuote =
+        previousSnapshot && previousSnapshot.quotes ? previousSnapshot.quotes[sym] : null;
+      standardizedQuotes[sym] = {
+        price: meta.valid
+          ? meta.price
+          : isStaleCarried && priorQuote && typeof priorQuote.price === "number"
+            ? priorQuote.price
+            : isStaleCarried
+              ? baseConstituents[sym]
+              : null,
+        currency: "USD",
+        observed_at: meta.valid
+          ? meta.observed_at
+          : isStaleCarried && priorQuote && priorQuote.observed_at
+            ? priorQuote.observed_at
+            : baselineTimestamp,
+        valid: meta.valid || isStaleCarried,
+        stale: isStaleCarried,
+      };
+    }
+
+    // Preserve prior intermediate history when extending an existing snapshot on the same baseline & basis
+    let priorMiddleObservations = [];
+    if (
+      isInitializedSnapshot(previousSnapshot) &&
+      previousSnapshot.baseline_timestamp === baselineTimestamp &&
+      previousSnapshot.return_basis === returnBasis &&
+      previousSnapshot.price_basis === priceBasis &&
+      previousSnapshot.sp500_source &&
+      previousSnapshot.sp500_source.symbol === computed.sp500_source.symbol &&
+      obsTimestamp > baselineTimestamp
+    ) {
+      priorMiddleObservations = previousSnapshot.observations.filter(
+        (o) => o.timestamp > baselineTimestamp && o.timestamp < obsTimestamp
+      );
+    }
+
+    const mergedObservations =
+      obsTimestamp === baselineTimestamp
+        ? [
+            {
+              timestamp: latestObs.timestamp,
+              basket_level: latestObs.basket_level,
+              benchmarks: latestObs.benchmarks,
+            },
+          ]
+        : [
+            {
+              timestamp: computed.observations[0].timestamp,
+              basket_level: computed.observations[0].basket_level,
+              benchmarks: computed.observations[0].benchmarks,
+            },
+            ...priorMiddleObservations,
+            {
+              timestamp: latestObs.timestamp,
+              basket_level: latestObs.basket_level,
+              benchmarks: latestObs.benchmarks,
+            },
+          ];
+
     const snapshot = validateSnapshot(
       {
         schema_version: 1,
@@ -394,34 +489,37 @@ export async function buildSnapshot({
         missing_symbols: latestObs.missing_symbols,
         stale_symbols: latestObs.stale_symbols,
         completeness_ratio: latestObs.completeness_ratio,
-        observations: computed.observations.map((o) => ({
-          timestamp: o.timestamp,
-          basket_level: o.basket_level,
-          benchmarks: o.benchmarks,
-        })),
+        observations: mergedObservations,
       },
       manifest
     );
 
-    if (outputPath) {
-      fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
-      fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
-    }
+    writeSnapshotIfRequested(outputPath, snapshot);
     return snapshot;
   } catch (err) {
-    if (previousSnapshot && ["ok", "stale", "degraded"].includes(previousSnapshot.status)) {
+    if (isInitializedSnapshot(previousSnapshot)) {
       const stale = validateSnapshot(
         markPreviousSnapshotStale(previousSnapshot, nowIso, String(err.message || err)),
         manifest
       );
-      if (outputPath) {
-        fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
-        fs.writeFileSync(outputPath, JSON.stringify(stale, null, 2) + "\n", "utf8");
-      }
+      writeSnapshotIfRequested(outputPath, stale);
       return stale;
     }
     throw err;
   }
+}
+
+export function loadProviderConfigFile(configPath) {
+  if (!configPath) return {};
+  const resolved = path.resolve(configPath);
+  if (!fs.existsSync(resolved)) {
+    throw new Error(`Provider config file not found: ${resolved}`);
+  }
+  const parsed = JSON.parse(fs.readFileSync(resolved, "utf8"));
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Provider config file must contain a JSON object");
+  }
+  return parsed;
 }
 
 async function runCli() {
@@ -432,6 +530,13 @@ async function runCli() {
     outIdx !== -1 && args[outIdx + 1]
       ? args[outIdx + 1]
       : path.join(REPO_ROOT, "assets/data/basket/snapshot.json");
+
+  const cfgIdx = args.indexOf("--provider-config");
+  const cfgPath =
+    cfgIdx !== -1 && args[cfgIdx + 1]
+      ? args[cfgIdx + 1]
+      : process.env.MARKET_DATA_CONFIG_FILE || null;
+  const providerConfig = loadProviderConfigFile(cfgPath);
 
   const manifest = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "_data/basket/basket.json"), "utf8")
@@ -454,6 +559,7 @@ async function runCli() {
     previousSnapshot,
     outputPath,
     demoFixture,
+    providerConfig,
   });
   console.log(`Snapshot generated (${snap.status}) -> ${outputPath}`);
 }

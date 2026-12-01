@@ -94,6 +94,18 @@
     const delaySuffix =
       snapshot.delay_seconds > 0 ? " (" + snapshot.delay_seconds + "s delay)" : "";
 
+    let latestObservedAt = null;
+    for (const quote of Object.values(snapshot.quotes || {})) {
+      if (quote && typeof quote.observed_at === "string" && quote.observed_at) {
+        if (latestObservedAt === null || quote.observed_at > latestObservedAt) {
+          latestObservedAt = quote.observed_at;
+        }
+      }
+    }
+    if (!latestObservedAt && snapshot.observations.length > 0) {
+      latestObservedAt = snapshot.observations[snapshot.observations.length - 1].timestamp;
+    }
+
     const metaGrid = doc.createElement("div");
     metaGrid.className = "basket-meta";
     metaGrid.appendChild(createMetaItem(doc, "Calculation mode", modeLabel));
@@ -117,6 +129,7 @@
         snapshot.session + " · " + snapshot.freshness + delaySuffix
       )
     );
+    metaGrid.appendChild(createMetaItem(doc, "Latest quote UTC", latestObservedAt || snapshot.generated_at));
     metaGrid.appendChild(createMetaItem(doc, "Snapshot UTC", snapshot.generated_at));
     perfEl.appendChild(metaGrid);
 
@@ -301,6 +314,7 @@
     const headRow = doc.createElement("tr");
     ["Series", "Baseline", "Latest level", "Change vs. t0"].forEach((col, i) => {
       const th = doc.createElement("th");
+      th.setAttribute("scope", "col");
       if (i > 0) th.className = "basket-num";
       th.textContent = col;
       headRow.appendChild(th);
@@ -500,6 +514,7 @@
     const contract = opts.contract || defaultContract;
     const fetchFn = opts.fetchImpl || (typeof fetch === "function" ? fetch.bind(globalThis) : null);
     const snapshotUrl = root.getAttribute("data-snapshot-url");
+    const expectedBasketId = root.getAttribute("data-basket-id");
 
     if (!contract || !fetchFn || !snapshotUrl) {
       hidePerformance(perfEl);
@@ -513,7 +528,7 @@
         return;
       }
       const snapshot = await res.json();
-      contract.validateSnapshot(snapshot);
+      contract.validateSnapshot(snapshot, expectedBasketId ? { basket_id: expectedBasketId } : null);
 
       if (!contract.INITIALIZED_STATUSES.has(snapshot.status)) {
         hidePerformance(perfEl);

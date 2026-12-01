@@ -244,8 +244,24 @@
     if (snapshot.observations.length < 1) {
       throw new Error("Initialized snapshot requires at least one baseline observation");
     }
-    if (snapshot.observations[0].timestamp !== snapshot.baseline_timestamp) {
+    const baseObs = snapshot.observations[0];
+    if (!baseObs || baseObs.timestamp !== snapshot.baseline_timestamp) {
       throw new Error("First observation timestamp must equal baseline_timestamp");
+    }
+    if (typeof baseObs.basket_level !== "number" || !Number.isFinite(baseObs.basket_level) || Math.abs(baseObs.basket_level - 100) > 1e-6) {
+      throw new Error("Baseline observation basket_level must equal 100");
+    }
+    if (!baseObs.benchmarks || typeof baseObs.benchmarks !== "object") {
+      throw new Error("Baseline observation missing aligned benchmarks object");
+    }
+    for (const benchKey of ["sp500", "spyx", "vegn"]) {
+      if (
+        typeof baseObs.benchmarks[benchKey] !== "number" ||
+        !Number.isFinite(baseObs.benchmarks[benchKey]) ||
+        Math.abs(baseObs.benchmarks[benchKey] - 100) > 1e-6
+      ) {
+        throw new Error("Baseline observation benchmark " + benchKey + " must equal 100");
+      }
     }
 
     let prevTs = null;
