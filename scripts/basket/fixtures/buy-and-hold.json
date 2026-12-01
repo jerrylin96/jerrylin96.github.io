@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "purpose": "Catch accidental daily rebalancing and missing-price errors. Never publish as real performance.",
+  "weights": [
+    {
+      "symbol": "A",
+      "weight": 0.5
+    },
+    {
+      "symbol": "B",
+      "weight": 0.5
+    }
+  ],
+  "base_prices": {
+    "A": 100,
+    "B": 100
+  },
+  "observations": [
+    {
+      "prices": {
+        "A": 100,
+        "B": 100
+      },
+      "expected_level": 100
+    },
+    {
+      "prices": {
+        "A": 200,
+        "B": 100
+      },
+      "expected_level": 150
+    },
+    {
+      "prices": {
+        "A": 100,
+        "B": 100
+      },
+      "expected_level": 100
+    }
+  ],
+  "incorrect_daily_rebalanced_final_level": 112.5
+}

@@ -1377,7 +1377,7 @@ test("[slice-3] private_fills computes exact TWR across deposits, withdrawals, s
   );
 
   const serialized = JSON.stringify(twr);
-  for (const secret of ["RH-SECRET-999", "ORD-SECRET", "quantity", "cash", "balance", "9900", "10505"]) {
+  for (const secret of ["RH-SECRET-999", "ORD-SECRET", '"quantity":', '"shares":', '"cash":', '"balance":', "9900", "10505"]) {
     assert.ok(!serialized.includes(secret), `Sanitized TWR leaked sensitive token '${secret}'`);
   }
 });

@@ -58,6 +58,7 @@ include:
   - .well-known
   - _pages
 exclude:
+  - .private
   - Gemfile
   - Gemfile.lock
   - LICENSE
@@ -65,6 +66,8 @@ exclude:
   - main.typ
   - node_modules
   - resume
+  - screened-basket-57c5c4
+  - screened-sp500
   - scripts
   - vendor
 
