@@ -1849,15 +1849,17 @@ test("[slice-4] basket-dashboard.js filters, searches, and sorts all 274 holding
   assert.ok(exclCount.textContent.includes("1 of 106"));
 });
 
-test("[slice-4] _data/navigation.yml and _pages/basket.html define route, front matter, hidden chart container, and disclosures", () => {
+test("[slice-4] _data/navigation.yml and _pages/basket.html define route, last-tab order, front matter, hidden chart container, and disclosures", () => {
   const navYml = readTextRequired("_data/navigation.yml");
-  assert.match(navYml, /title:\s*["']?Basket["']?/);
-  assert.match(navYml, /url:\s*\/basket\//);
+  assert.match(navYml, /title:\s*["']?Agentic Investing Experiment["']?/);
+  assert.match(navYml, /url:\s*\/agentic-investing-experiment\//);
+  const navTitles = [...navYml.matchAll(/^\s*-\s*title:\s*["']?([^"'\r\n]+)["']?/gm)].map((m) => m[1].trim());
+  assert.equal(navTitles.at(-1), "Agentic Investing Experiment", "Expected Agentic Investing Experiment to be the very last tab");
 
   const pageHtml = readTextRequired("_pages/basket.html");
-  assert.match(pageHtml, /^---\s*\n[\s\S]*?^title:\s*["']?Screened Basket["']?/m);
+  assert.match(pageHtml, /^---\s*\n[\s\S]*?^title:\s*["']?Agentic Investing Experiment["']?/m);
   assert.match(pageHtml, /^---\s*\n[\s\S]*?^description:\s*\S+/m);
-  assert.match(pageHtml, /^---\s*\n[\s\S]*?^permalink:\s*\/basket\//m);
+  assert.match(pageHtml, /^---\s*\n[\s\S]*?^permalink:\s*\/agentic-investing-experiment\//m);
   assert.match(pageHtml, /id="basket-performance"[^>]*hidden/);
   assert.match(pageHtml, /data-snapshot-url=/);
   assert.match(pageHtml, /basket-contract\.js/);

@@ -7,7 +7,7 @@ main:
   - title: "Writing"
     url: /writing/
     section: posts
-  - title: "Basket"
-    url: /basket/
   - title: "CV"
     url: /cv/
+  - title: "Agentic Investing Experiment"
+    url: /agentic-investing-experiment/

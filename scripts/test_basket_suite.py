@@ -127,7 +127,7 @@ class BasketFeatureSuite(unittest.TestCase):
                 self._verify_rendered_site(Path(tmp_site))
 
     def _verify_rendered_site(self, site_dir: Path) -> None:
-        basket_html_path = site_dir / "basket" / "index.html"
+        basket_html_path = site_dir / "agentic-investing-experiment" / "index.html"
         self.assertTrue(
             basket_html_path.is_file(),
             f"Expected rendered {basket_html_path} in built site",
@@ -145,7 +145,12 @@ class BasketFeatureSuite(unittest.TestCase):
             self.assertIn(omitted["symbol"], html)
 
         self.assertIn("100.000%", html)
-        self.assertIn('href="/basket/" aria-current="page"', html)
+        self.assertIn('href="/agentic-investing-experiment/" aria-current="page">Agentic Investing Experiment</a>', html)
+        self.assertLess(
+            html.index('href="/cv/"'),
+            html.index('href="/agentic-investing-experiment/"'),
+            "Expected Agentic Investing Experiment to render after CV as the last nav tab",
+        )
         self.assertRegex(html, r'id="basket-performance"[^>]*hidden')
         self.assertIn("HOLX", html)
         self.assertIn("SKYD WS", html)
