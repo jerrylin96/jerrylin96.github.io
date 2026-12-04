@@ -3,5 +3,3 @@ node_modules/
 
 __pycache__/
 .DS_Store
-screened-sp500/
-.private/
