@@ -21,7 +21,7 @@ ML researcher (PhD, now a postdoc) who has led large collaborations, including a
 - #link("https://arxiv.org/abs/2612.13894")[git-signoff: Bringing Human Accountability Back to Agent-Powered Research] (sole author; presented at #link("https://baylearn.org/submissions.html")[BayLearn 2026], peer reviewed; #link("https://github.com/jerrylin96/git-signoff")[open-source tool]) \
   _AI oversight: an agent interviews the human behind an AI-assisted change and records demonstrated understanding as a signed, verifiable attestation in git history, so human review is checked, not assumed._
 - #link("https://arxiv.org/abs/2611.21521")[Run it Back: Autoregression vs. Video Diffusion for Final-Conditioned Weather Trajectories] (1st author; accepted, NeurIPS 2026 Climate Change AI Workshop)
-- #link("https://arxiv.org/abs/2608.19008")[Extremes on Rewind: Generating 1,000-Member Ensembles Initialized at a Final Condition] (1st author; preprint, under review)
+- #link("https://arxiv.org/abs/2608.19008")[Extremes on Rewind: Generating 1,000-Member Ensembles Initialized at a Final Condition] (1st author; accepted, ML: Earth)
 - #link("https://doi.org/10.1029/2025MS005643")[Crowdsourcing the Frontier: Advancing Hybrid Physics-ML Climate Simulation via a \$50,000 Kaggle Competition] (1st author; JAMES, 2026)
 - #link("https://doi.org/10.1017/eds.2026.10056")[Data-driven integration kernels for interpretable nonlocal operator learning] (2nd author; Environmental Data Science, 2026)
 - #link("https://doi.org/10.1029/2024MS004551")[Navigating the Noise: Bringing Clarity to ML Parameterization Design with O(100) Ensembles] (1st author; JAMES)
