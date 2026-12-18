@@ -15,4 +15,4 @@ I believe machine learning is uniquely suited for positive societal impact in cl
 You can download an up-to-date copy of my resume [here]({{ '/files/resume.pdf' | relative_url }}).
 
 ## non work stuff
-Outside of immediate research interests, I am broadly interested in the protection of democratic institutions and ways technology can be oriented towards societal progress. I also enjoy running, ebiking, sailing, playing board games, and learning new things. Feel free to send me an email at [jlin404@bu.edu](mailto:jlin404@bu.edu) if you'd like to chat! 😊
+Outside of immediate research interests, I am broadly interested in the protection of democratic institutions and ways technology can be oriented towards societal progress. I also enjoy running, ebiking, sailing, playing board games, and learning new things. I've recently started getting into photography too, and I share my photos on [Grain](https://grain.social/profile/jlin404.com). Feel free to send me an email at [jlin404@bu.edu](mailto:jlin404@bu.edu) if you'd like to chat! 😊
