@@ -36,6 +36,11 @@
 <meta property="og:type" content="website">
 {%- endif %}
 <meta name="color-scheme" content="light dark">
+{%- comment -%}
+  Browsers use the first theme-color that matches, so dark comes first. Its
+  value is the dark --bg in assets/css/main.css; change them together.
+{%- endcomment %}
+<meta name="theme-color" content="rgb(18, 22, 27)" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="rgb({{ theme.background | join: ', ' }})">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">

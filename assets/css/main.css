@@ -25,10 +25,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: rgb(18, 22, 27);
+    --bg: rgb(18, 22, 27); /* also theme-color in _includes/head.html */
     --fg: rgb(228, 231, 235);
     --accent: rgb(132, 189, 240);
     --accent-fg: rgb(12, 22, 34);
+  }
+}
+
+/* Cross-fade between pages. Browsers without support navigate as usual. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
 
@@ -112,6 +119,12 @@ p,
 ul,
 ol {
   margin: 0 0 1rem;
+}
+
+/* Avoid a last line of one short word. */
+p,
+li {
+  text-wrap: pretty;
 }
 
 /* Horizontal only: the header, main and footer set their own vertical space. */
@@ -499,6 +512,12 @@ article > .paper__meta {
 
 .cite p {
   overflow-wrap: anywhere;
+}
+
+.cite__status {
+  margin-left: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* Print --------------------------------------------------------------- */
