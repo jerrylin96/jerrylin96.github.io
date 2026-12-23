@@ -1,4 +1,8 @@
 {%- comment -%}
+  role="list" here and on the other unbulleted lists: Safari stops announcing
+  a list as one when its CSS sets list-style: none.
+{%- endcomment -%}
+{%- comment -%}
   Papers in the order README.md describes: accepted, then under review (each
   sorted by title), then published, newest first.
     style: "full" (default), "compact" (title and venue), or "cv" (citation)
@@ -17,7 +21,7 @@
 {%- assign papers = accepted | concat: under_review | concat: published -%}
 {%- assign style = include.style | default: "full" -%}
 {%- assign limit = include.limit | default: papers.size %}
-<ol class="papers papers--{{ style }}">
+<ol class="papers papers--{{ style }}" role="list">
   {%- for paper in papers limit: limit %}
   {%- include paper-item.html paper=paper style=style heading=include.heading %}
   {%- endfor %}

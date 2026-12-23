@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign limit = include.limit | default: site.posts.size -%}
 {%- assign heading = include.heading | default: "h3" %}
-<ol class="posts">
+<ol class="posts" role="list">
   {%- for post in site.posts limit: limit %}
   {%- capture summary -%}{{ post.description | default: post.excerpt | strip_html | strip }}{%- endcapture %}
   <li class="post-item">

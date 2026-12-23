@@ -22,19 +22,26 @@ layout: default
     <h2 id="cite-heading">Recommended citation</h2>
     <p id="citation">{{ page.citation }}{% if page.paperurl %} <a href="{{ page.paperurl }}">{{ page.paperurl }}</a>{% endif %}</p>
     <button type="button" class="button button--quiet" data-copy="citation" hidden>Copy citation</button>
+    <span class="cite__status" role="status"></span>
   </section>
   <script>
     // Progressive enhancement: the button appears only where copying works.
     document.querySelectorAll("[data-copy]").forEach(function (button) {
       if (!navigator.clipboard) return;
-      var label = button.textContent;
+      var status = button.nextElementSibling;
+      var timer;
+      function report(message) {
+        clearTimeout(timer);
+        status.textContent = message;
+        timer = setTimeout(function () { status.textContent = ""; }, 2000);
+      }
       button.hidden = false;
       button.addEventListener("click", function () {
         var text = document.getElementById(button.dataset.copy).innerText.trim();
-        navigator.clipboard.writeText(text).then(function () {
-          button.textContent = "Copied";
-          setTimeout(function () { button.textContent = label; }, 2000);
-        });
+        navigator.clipboard.writeText(text).then(
+          function () { report("Copied"); },
+          function () { report("Copy failed"); }
+        );
       });
     });
   </script>
